@@ -24,44 +24,49 @@ Looked at PatrolStudyApp (+ PatrolStudyApp-web), SchoolStudyApp (Math Stars) and
 
 ## 2. The real test (Unmanned Aircraft General – Small, "UAG")
 
+**Verified against the official PSI/FAA UAG Candidate Information Bulletin (effective
+29 Sep 2025) and the FAA Airman Testing Community Advisories (Aug 2025, Oct 2026, Nov 2026).**
+
 | Item | Fact |
 |---|---|
-| Questions | 60 scored, plus about 5 unscored trial questions (65 on screen) |
-| Format | Multiple choice, 3 answers (A/B/C), computer-based at a PSI testing center |
-| Time | 2 hours |
-| Pass | 70 % (42 of 60) |
-| Reference | Airman Knowledge Testing Supplement **FAA-CT-8080-2H** (figures, chart excerpts, legends) is handed out |
-| Eligibility | Age 16+, read/speak/understand English; need an FTN from IACRA first |
-| Cost | About $175 at PSI (secondary sources; confirm) |
-| Fail | Wait 14 days to retest |
-| After passing | Apply in IACRA, TSA check, temporary then permanent certificate |
-| Currency | Free online recurrent training every 24 calendar months (FAASafety.gov ALC-677; ALC-515 for current Part 61 pilots) |
+| Questions | 60 scored + 5 unscored validation questions (65 on screen) |
+| Format | Multiple choice, pick the one best answer (3 choices), at a PSI testing center |
+| Time | 120 minutes |
+| Pass | 70 % correct (42 of 60) |
+| Reference | Testing supplement **FAA-CT-8080-2H** is still handed out; no removal date set yet |
+| Eligibility | Age 16+, read/speak/understand English; FTN from IACRA first; no endorsement needed |
+| Fail | Wait 14 days to retest (AIM 11-5) |
+| Currency | Pass the test or complete free online recurrent training every 24 calendar months (14 CFR 107.65; FAASafety.gov ALC-677, or ALC-515 for current Part 61 pilots) |
+| 2025 results | 73,914 tests taken, **82.96 % pass rate, average score 79.31 %** (FAA CY2025 statistics) |
+| Cost | About $175 (secondary sources; PSI sets it) |
 
-### Change 1 – 29 Sep 2025: new blueprint and weights
-The FAA's August 2025 Community Advisory made the blueprint in the ACS (FAA-S-ACS-10B)
-obsolete and moved it to a separate UAG Information Bulletin. Topics did **not** change;
-the weights did. Reported weights (from prep sites citing the PSI bulletin; FAA bulletin itself
-not read):
+### Blueprint since 29 Sep 2025 (official)
+The ACS blueprint (FAA-S-ACS-10B) is obsolete for weighting; PSI's bulletin replaced it after a
+2025 job-task analysis. Topics and subject matter did not change.
 
-| Area | Weight | ≈ Questions of 60 |
-|---|---|---|
-| Regulations (Part 107, 89, 48) | 48 % | 29 |
-| Operations (radio, ADM/CRM, emergencies, maintenance, physiology, night, airport ops) | 25 % | 15 |
-| Airspace classification & operating requirements (incl. sectional charts) | 20 % | 12 |
-| Weather (sources, METAR/TAF, effects) | 5 % | 3 |
-| Loading & performance (weight & balance, load factor, density altitude) | 2 % | 1 |
+| Area | ACS code | Weight | ≈ Questions of 60 |
+|---|---|---|---|
+| Regulations | UA.I | 48 % | 29 |
+| Airspace Classification and Operating Requirements | UA.II | 20 % | 12 |
+| Weather | UA.III | 5 % | 3 |
+| Loading and Performance | UA.IV | 2 % | 1 |
+| Operations | UA.V | 25 % | 15 |
 
-Older guides still quote the ACS ranges (e.g. Regulations 15–25 %); those are out of date.
+### Chart images since 26 Oct 2026 (official)
+"The Instrument Rating Airplane (IRA) and Unmanned Aircraft General-Small (UAG) tests began
+featuring image-based questions not included in the test supplements ... images from the
+latest Sectional Charts" (ATCA Oct and Nov 2026). The FAA will not preview them. It is
+moving all figures into the questions and will retire the printed supplements later, with
+ample notice. On-screen measuring tools may be added.
 
-### Change 2 – 26 Oct 2026: chart images in the question
-Questions can now show images cut from **current FAA sectional charts that are not in the
-testing supplement** (FAA Community Advisory, Aug 2026; the June edition said 27 Oct).
-FAA sample examples: airspace at an airport (e.g. Class E, authorization needed) and which
-CTAF to use when a part-time tower is closed (star next to "CT – 119.0"). Rules and topics did
-not change; the supplement is still used for its other figures.
+### Most-missed topic (official)
+FAA's Frequently Missed ACS Codes reports list one UAG code missed more than 70 % of the
+time, every quarter from Q2 2024 to Q2 2025: **UA.I.E.K13, Declaration of Compliance (DoC)**
+for operations over people (75.9–78.6 % missed). Operations over people (107 Subpart D)
+needs extra depth in the app.
 
-**Implication for the app:** chart reading must be practiced on real, current sectional
-excerpts (FAA charts are public domain), not only the supplement figures.
+### Coming up
+PSI launches a new test-taker portal on 26 Jan 2027; no testing 23–25 Jan 2027.
 
 ## 3. Syllabus (ACS knowledge areas, still the topic list)
 
@@ -107,18 +112,23 @@ excerpts (FAA charts are public domain), not only the supplement figures.
 - Current VFR sectional charts (FAA Aeronautical Information Services, every 56 days).
 - Do **not** copy questions from commercial prep sites or ASA/Gleim books (copyrighted).
 
-## 5. Gaps and things to confirm
+## 5. Downloaded sources (in `source/faa/`)
 
-- faa.gov and the drone-news sites are blocked by this session's network, so the FAA
-  advisories, UAG Information Bulletin and the exact weights were read only through search
-  summaries. Allowing `www.faa.gov` (and `aeronav.faa.gov` for sectional charts,
-  `www.ecfr.gov` for the regulations) would let the build verify each fact and pull real chart
-  excerpts.
-- Test fee ($175) is from secondary sources.
-- Part 108 (BVLOS) is proposed (Aug 2025) and still not final; it does not change the
-  Part 107 test today. Recheck before release.
+Plain text of the public-domain FAA documents, for writing and checking questions:
+14 CFR Parts 107, 89 and 48 (eCFR, current as of 9 Dec 2026), the Remote Pilot Study Guide,
+the UAS ACS, the FAA UAG sample questions and the 2025–2026 testing advisories. The PSI
+bulletin is not stored (PSI copyright). The testing supplement PDF (176 MB) is not stored;
+download it from the FAA when building chart questions.
+
+Still to confirm: the $175 fee, and Part 108 (BVLOS), which is proposed but not final and
+does not change the Part 107 test today.
 
 ## Sources
+- PSI UAG Candidate Information Bulletin (eff. 29 Sep 2025): https://media.psiexams.com/faa/UAG_Information_Bulletin.pdf
+- FAA ATCA Oct 2026: https://www.faa.gov/training_testing/testing/ATCA_October_2026.pdf
+- FAA ATCA Nov 2026 special edition: https://www.faa.gov/training_testing/testing/November_2026_Special_Edition_ATCA.pdf
+- FAA test statistics (2025 volume and pass rates, missed ACS codes): https://www.faa.gov/data_research/aviation_data_statistics/test_statistics
+- 14 CFR Part 107: https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107
 - FAA ACS page and UAS ACS: https://www.faa.gov/training_testing/testing/acs , https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf
 - FAA Community Advisory Aug 2025: https://www.faa.gov/training_testing/testing/community_advisory_August_2025.pdf
 - FAA UAG sample questions: https://www.faa.gov/sites/faa.gov/files/training_testing/testing/test_questions/uag_questions.pdf
