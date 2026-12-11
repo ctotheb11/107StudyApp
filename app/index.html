@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>107 Ready</title>
+  <meta name="description" content="Study for the FAA Part 107 Remote Pilot knowledge test: lessons, flashcards and timed practice tests.">
+  <meta name="theme-color" content="#0B1F3A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="107 Ready">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <main id="main" tabindex="-1"></main>
+    <nav id="tabs" aria-label="Sections">
+      <button data-tab="home"><span class="ti">⌂</span>Home</button>
+      <button data-tab="study"><span class="ti">◧</span>Study</button>
+      <button data-tab="tests"><span class="ti">◷</span>Tests</button>
+      <button data-tab="progress"><span class="ti">▤</span>Progress</button>
+      <button data-tab="more"><span class="ti">⋯</span>More</button>
+    </nav>
+  </div>
+  <div id="overlay" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="data/meta.js"></script>
+  <script src="data/q-regulations.js"></script>
+  <script src="data/q-airspace.js"></script>
+  <script src="data/q-weather-loading.js"></script>
+  <script src="data/q-operations.js"></script>
+  <script src="data/q-faa-samples.js"></script>
+  <script src="data/lessons.js"></script>
+  <script src="data/facts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
