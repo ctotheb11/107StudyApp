@@ -213,7 +213,7 @@ window.LESSONS = {
       ]},
       { h: "Lights at night", p: [
         "Manned aircraft: <b>red</b> on the left wing, <b>green</b> on the right, <b>white</b> on the tail.",
-        "Red on your left and green on your right = coming toward you. Only white = going away.",
+        "Red on <b>your right</b> and green on <b>your left</b> = coming toward you (its left wing is on your right). Only white = going away.",
         "Your drone: anti-collision lights visible <b>3 SM</b>.",
       ]},
     ],

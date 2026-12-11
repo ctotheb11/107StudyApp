@@ -44,7 +44,7 @@
     "Damage to property other than the small UA must be reported unless the cost of repair (or fair market value if a total loss) is $500 or less.",
     "14 CFR 107.9(b)");
   Q("r010", "UA.I.A.K4", "Damage to the small unmanned aircraft itself must be reported to the FAA when",
-    ["it is never required by itself; only injuries and damage to other property count", "the repair or replacement cost of the aircraft itself is more than $500", "the aircraft is damaged beyond repair, regardless of any other damage"],
+    ["never by itself; only injuries and damage to other property must be reported", "the repair or replacement cost of the aircraft itself is more than $500", "the aircraft is damaged beyond repair, regardless of any other damage"],
     "Part 107 accident reporting counts damage to property other than the small unmanned aircraft. Destroying your own drone is not by itself reportable.",
     "14 CFR 107.9");
   Q("r011", "UA.I.A.K5", "Who may ask a remote pilot to present their remote pilot certificate and identification?",
@@ -66,19 +66,19 @@
     "The 0.55-pound exception applies only to aircraft flown exclusively for recreation under 49 U.S.C. 44809. Any small UA operated under part 107 must be registered.",
     "14 CFR 107.13, 48.15");
   Q("r021", "UA.I.B.K1", "How long is a Certificate of Aircraft Registration for a small UA valid?",
-    ["3 years", "2 years", "5 years"],
+    ["3 years", "1 year", "2 years"],
     "A small UA registration expires 3 years after the date of issue unless renewed. The fee is $5 per aircraft for part 107 aircraft.",
     "14 CFR 48.100(c)");
   Q("r022", "UA.I.B.K1", "Where must the registration number be displayed on a small unmanned aircraft?",
-    ["Legibly on an external surface of the aircraft", "Inside the battery compartment", "On the controller only"],
+    ["Legibly on an external surface of the aircraft", "Inside the battery compartment, where it is protected", "On the controller only, next to the pilot's certificate"],
     "The unique identifier must be legible, securely affixed, and displayed on an external surface of the small unmanned aircraft.",
     "14 CFR 48.205");
   Q("r023", "UA.I.B.K1", "After changing your mailing address, how soon must you update your small UA registration?",
-    ["Within 14 calendar days", "Within 30 days", "Before the next flight"],
+    ["Within 14 calendar days", "Within 30 days of the change", "Before the aircraft's next flight under part 107"],
     "The holder of a Certificate of Aircraft Registration must update changed information within 14 calendar days using the online registration system.",
     "14 CFR 48.115");
   Q("r024", "UA.I.B.K2", "Before each flight, who must check that the small UAS is in a condition for safe operation?",
-    ["The remote pilot in command", "The aircraft owner", "The manufacturer"],
+    ["The remote pilot in command", "The aircraft owner or the operator's maintenance staff", "The manufacturer, through a firmware self-check"],
     "No person may operate a civil small UAS unless it is in a condition for safe operation. The remote PIC must check this before each flight.",
     "14 CFR 107.15, 107.49");
   Q("r025", "UA.I.B.K2", "During preflight you find a cracked propeller. What should you do?",
@@ -96,7 +96,7 @@
   Q("r028", "UA.I.B.K4a", "A person without a remote pilot certificate may manipulate the flight controls of a small UAS under part 107 if",
     ["they are directly supervised by a remote PIC who can immediately take direct control", "they have passed TRUST, the recreational drone safety test, within the last 2 years", "the aircraft weighs less than 0.55 pounds and stays below 200 feet AGL"],
     "A non-certificated person may manipulate the controls only under the direct supervision of a remote PIC who has the ability to immediately take direct control of the aircraft.",
-    "14 CFR 107.12(b), 107.19");
+    "14 CFR 107.12(a)(2), 107.19");
   Q("r029", "UA.I.B.K4", "Who is responsible for making sure that a small UAS operation does not pose an undue hazard to people, aircraft or property?",
     ["The remote pilot in command", "The visual observer", "The person who hired the remote pilot"],
     "The remote PIC must ensure the operation will not pose an undue hazard to other people, aircraft or property in the event of a loss of control.",
@@ -106,7 +106,7 @@
     "In an in-flight emergency requiring immediate action, the remote PIC may deviate from any rule of part 107 to the extent necessary to meet that emergency.",
     "14 CFR 107.21(a)");
   Q("r031", "UA.I.B.K5", "After deviating from a part 107 rule during an in-flight emergency, the remote PIC must",
-    ["send a written report to the FAA if the FAA asks for one", "file a report with the NTSB within 10 days", "notify ATC within 24 hours"],
+    ["send a written report to the FAA if the FAA asks for one", "file a report with the NTSB within 10 days of the deviation, in every case", "notify ATC within 24 hours, even if the flight was in Class G airspace"],
     "A remote PIC who deviates from a rule during an emergency must, upon request of the FAA, send a written report of that deviation.",
     "14 CFR 107.21(b)");
   Q("r032", "UA.I.B.K6a", "Operating a small UAS in a careless or reckless manner so as to endanger life or property is",
@@ -162,7 +162,7 @@
     "Either the remote PIC and person manipulating the controls, or a VO, must maintain visual line of sight. Even with a VO, the PIC and manipulator must be able to see the aircraft when needed.",
     "14 CFR 107.31");
   Q("r045", "UA.I.B.K10", "Flying with first-person-view (FPV) goggles is allowed under part 107 when",
-    ["a visual observer keeps the aircraft in visual line of sight", "the video link has less than one second of delay", "the aircraft weighs under 0.55 pounds"],
+    ["a visual observer keeps the aircraft in visual line of sight", "the video link has less than one second of delay and the pilot is certificated", "the aircraft weighs under 0.55 pounds and stays below 200 feet AGL"],
     "FPV does not satisfy the visual-line-of-sight rule. A visual observer must keep the aircraft in sight with unaided vision.",
     "14 CFR 107.31, 107.33");
   Q("r046", "UA.I.B.K11", "If a visual observer is used, the remote PIC must ensure that",
@@ -210,7 +210,7 @@
     "No person may operate a small UA in a manner that interferes with operations and traffic patterns at any airport, heliport or seaplane base.",
     "14 CFR 107.43");
   Q("r057", "UA.I.B.K18", "May a small UA fly in a restricted area?",
-    ["Only with permission from the using or controlling agency", "Yes, as long as it stays below 400 feet AGL", "Never, even with permission from the military"],
+    ["Only with permission from the using or controlling agency", "Yes, as long as it stays below 400 feet AGL and away from the restricted area's center", "Never, even with permission from the military"],
     "No person may operate a small UA in prohibited or restricted areas unless that person has permission from the using or controlling agency.",
     "14 CFR 107.45");
   Q("r058", "UA.I.B.K19", "A Temporary Flight Restriction (TFR) is in effect over a wildfire. A remote pilot",
@@ -246,11 +246,11 @@
     "The structure allowance only applies while the aircraft is within a 400-foot radius of the structure. Farther away, 400 feet AGL is the limit.",
     "14 CFR 107.51(b)");
   Q("r066", "UA.I.B.K21c", "What is the minimum flight visibility for part 107 operations?",
-    ["3 statute miles, as observed from the control station", "3 nautical miles from the aircraft", "1 statute mile in Class G airspace"],
+    ["3 statute miles, as observed from the control station", "3 nautical miles, as measured from the aircraft's position", "1 statute mile in Class G airspace, and 3 statute miles elsewhere"],
     "Minimum flight visibility is 3 statute miles as observed from the location of the control station.",
     "14 CFR 107.51(c)");
   Q("r067", "UA.I.B.K21d", "What is the minimum distance a small UA must stay below clouds?",
-    ["500 feet", "1,000 feet", "200 feet"],
+    ["500 feet", "1,000 feet", "2,000 feet"],
     "The small UA must remain at least 500 feet below the cloud and at least 2,000 feet horizontally from the cloud.",
     "14 CFR 107.51(d)");
   Q("r068", "UA.I.B.K21d", "What horizontal distance from clouds must a small UA maintain?",
@@ -262,7 +262,7 @@
     "You must stay 500 feet below the clouds: 700 − 500 = 200 feet AGL.",
     "14 CFR 107.51(d)");
   Q("r070", "UA.I.B.K22", "To act as remote PIC of a small UAS under part 107, a person must",
-    ["hold a remote pilot certificate with a small UAS rating", "hold a private pilot certificate", "have a current FAA medical certificate"],
+    ["hold a remote pilot certificate with a small UAS rating", "hold a private pilot certificate or a higher grade of pilot certificate", "have a current FAA medical certificate of at least third class"],
     "A person must hold a remote pilot certificate with a small UAS rating (or be directly supervised by someone who does) to manipulate the controls. No medical certificate is required.",
     "14 CFR 107.12");
   Q("r071", "UA.I.B.K23", "Can an autonomous (pre-programmed) flight be conducted under part 107?",
@@ -270,15 +270,15 @@
     "Automated operations are allowed, but the remote PIC must be able to change the flight path or take control, and every part 107 rule still applies.",
     "Remote Pilot Study Guide; 14 CFR 107.19");
   Q("r072", "UA.I.B.K26", "Under part 107, carrying another person's property for compensation with a small UA is allowed if",
-    ["the total weight including the property is under 55 pounds and all other part 107 rules are met", "the drone has an FAA cargo waiver and the property is carried outside the aircraft", "the property weighs less than 5 pounds and it is delivered within the same state"],
+    ["the total weight including the property is under 55 pounds and all other part 107 rules are met", "the drone has an FAA cargo waiver and the property is carried outside the aircraft", "the property weighs less than 5 pounds and the pilot holds a commercial pilot certificate"],
     "Part 107 allows carrying property for compensation when the aircraft plus property weighs under 55 pounds and the flight meets the other rules. No waiver of 107.25 or 107.31 is issued for carrying another's property for hire.",
     "14 CFR 107.3, 107.25, 107.31, 107.205");
   Q("r073", "UA.I.B.K27", "May a small UA operated under part 107 be equipped with an ATC transponder?",
-    ["No, unless otherwise authorized by the Administrator", "Yes, it improves safety near airports", "Yes, if flown above 400 feet"],
+    ["No, unless otherwise authorized by the Administrator", "Yes, because it improves safety for manned aircraft near airports", "Yes, but only when the aircraft is flown above 400 feet AGL"],
     "Part 107 prohibits operating a small UA with a transponder on unless otherwise authorized by the Administrator.",
     "14 CFR 107.52");
   Q("r074", "UA.I.B.K28", "May ADS-B Out be used on a small UA operated under part 107?",
-    ["No, unless otherwise authorized by the Administrator", "Yes, to meet Remote ID requirements", "Yes, in Class B airspace"],
+    ["No, unless otherwise authorized by the Administrator", "Yes, because ADS-B Out meets the Remote ID requirements", "Yes, when operating with an authorization in Class B airspace"],
     "ADS-B Out may not be operated on a small UA under part 107 unless otherwise authorized, and it cannot be used to meet Remote ID.",
     "14 CFR 107.53, 89.125");
 
@@ -288,7 +288,7 @@
     "An applicant must be at least 16 years old, able to read, speak, write and understand English, not know of a disqualifying medical condition, and demonstrate aeronautical knowledge.",
     "14 CFR 107.61");
   Q("r081", "UA.I.C.K3", "Which is an eligibility requirement for a remote pilot certificate?",
-    ["Being able to read, speak, write and understand English", "Holding a third-class medical certificate", "Being a United States citizen"],
+    ["Being able to read, speak, write and understand English", "Holding at least a third-class medical certificate from an FAA examiner", "Being a United States citizen or a lawful permanent resident"],
     "107.61 requires English proficiency (with medical-condition exceptions), age 16, no known disqualifying condition, and the aeronautical knowledge test or training. Citizenship is not required.",
     "14 CFR 107.61");
   Q("r082", "UA.I.C.K3", "After passing the knowledge test and applying, the temporary remote pilot certificate is valid for",
@@ -308,7 +308,7 @@
     "A drug conviction is grounds to deny an application for up to 1 year after the final conviction, or to suspend or revoke a remote pilot certificate.",
     "14 CFR 107.57");
   Q("r086", "UA.I.C.K2", "Refusing a law enforcement officer's request to take an alcohol test while acting as a crewmember is grounds for",
-    ["denial of an application for 1 year, or suspension or revocation of the remote pilot certificate", "a warning letter for a first refusal; certificate action applies only to a second refusal", "a 30-day suspension of the remote pilot certificate, with no effect on any pending application"],
+    ["denial of an application for up to 1 year, or suspension or revocation of the remote pilot certificate", "a warning letter for a first refusal; certificate action applies only to a second refusal", "a 30-day suspension of the remote pilot certificate, with no effect on any pending application"],
     "Refusing to submit to an alcohol test or to furnish results is grounds for denying an application for up to 1 year after the refusal, or suspending or revoking the certificate.",
     "14 CFR 107.59");
   Q("r087", "UA.I.C.K3", "How long after moving must a remote pilot notify the FAA of a new permanent mailing address to keep using their certificate?",
@@ -318,7 +318,7 @@
   Q("r088", "UA.I.C.K3", "A person who fails the remote pilot knowledge test may retest after",
     ["14 days", "30 days", "7 days"],
     "An applicant who fails the initial knowledge test must wait 14 calendar days before retesting.",
-    "AIM 11-5; FAA testing information");
+    "14 CFR 107.71");
 
   /* ---------- Task D. Waivers ---------- */
   Q("r090", "UA.I.D.K1", "Which part 107 rule can be waived?",
@@ -326,7 +326,7 @@
     "Waivable rules include 107.25, 107.29 lighting, 107.31, 107.33, 107.35, 107.37(a), 107.39, 107.41, 107.51 and 107.145. Hazardous material and alcohol rules are not on the list.",
     "14 CFR 107.205");
   Q("r091", "UA.I.D.K1", "Which regulation is NOT on the list of rules that may be waived?",
-    ["107.23, hazardous operation (careless or reckless)", "107.35, operating multiple small UAS", "107.51, operating limitations"],
+    ["107.23, hazardous operation (careless or reckless)", "107.35, operating multiple small UAS at the same time", "107.51, operating limitations for small unmanned aircraft, such as altitude and speed"],
     "107.23 (careless or reckless operation, dropping objects) is not waivable. 107.35 and 107.51 are.",
     "14 CFR 107.205");
   Q("r092", "UA.I.D.K1", "How should a remote pilot request a part 107 waiver?",
@@ -418,7 +418,7 @@
   Q("r118", "UA.I.E.K14", "Records of maintenance for a Category 4 small UA must be kept for",
     ["1 year from when the work is completed, or until the work is repeated or superseded", "2 years from when the work is completed, or until the aircraft is sold", "the life of the aircraft, and they must transfer to any new owner"],
     "Maintenance records for a Category 4 aircraft must be kept 1 year or until the work is repeated or superseded. Life-limited parts, inspection status and AD records transfer with the aircraft.",
-    "14 CFR 107.140(c)(4)");
+    "14 CFR 107.140(c)");
   Q("r119", "UA.I.E.K4", "When selecting an operational area for flight over people, the remote PIC should",
     ["choose an area and flight path that minimize risk to people, considering the category's limits", "fly directly over the crowd, because a straight path reduces the time spent over people", "pick an area only after takeoff, when you can see where people are gathered"],
     "The remote PIC must select an operating area and plan the flight so the operation complies with the category's limits (no sustained flight over people, closed sites, open-air assemblies).",
@@ -466,7 +466,7 @@
     "Standard Remote ID broadcasts the UA identity (serial number or session ID), aircraft and control station latitude, longitude and geometric altitude, velocity, time mark and emergency status.",
     "14 CFR 89.305");
   Q("r135", "UA.I.F.K6", "What location does a Remote ID broadcast module send instead of the control station location?",
-    ["The takeoff location of the unmanned aircraft", "The remote pilot's home address", "The nearest airport"],
+    ["The takeoff location of the unmanned aircraft", "The remote pilot's home address from the registration", "The location of the nearest airport, for ATC awareness"],
     "Broadcast modules send the aircraft position and altitude, velocity, and the latitude, longitude and altitude of the takeoff location.",
     "14 CFR 89.315");
   Q("r136", "UA.I.F.K1", "Where must the serial number of a standard Remote ID aircraft be listed?",
@@ -482,11 +482,11 @@
     "The Administrator may authorize operations without Remote ID where the operation is solely for aeronautical research or to show compliance with regulations.",
     "14 CFR 89.120");
   Q("r139", "UA.I.F.K1", "Before takeoff with a Remote ID broadcast module, the person manipulating the controls must",
-    ["make sure the broadcast module is functioning", "notify the nearest airport", "turn off the module to save battery"],
+    ["make sure the broadcast module is functioning", "notify the nearest airport that a broadcast module is in use", "turn the module off until the aircraft is safely airborne"],
     "Before takeoff, the person manipulating the controls must ensure the broadcast module is functioning.",
     "14 CFR 89.115(a)(3)");
   Q("r140", "UA.I.F.K7", "Standard Remote ID aircraft and broadcast modules must carry a label indicating",
-    ["that they are Remote ID compliant, and which type", "the remote pilot's phone number", "the maximum altitude"],
+    ["that they are Remote ID compliant, and which type", "the remote pilot's phone number and registration number", "the maximum altitude the aircraft may be flown under part 107"],
     "Producers must label standard Remote ID aircraft and broadcast modules in English to indicate that they are Remote ID compliant and whether they are standard or a broadcast module.",
     "14 CFR 89.510, 89.520");
   Q("r141", "UA.I.F.K5", "Who uses Remote ID information to identify an unmanned aircraft?",

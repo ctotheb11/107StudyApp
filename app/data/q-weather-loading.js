@@ -45,7 +45,7 @@
     "PROB40 gives a 40 percent probability of the following conditions during the stated period, 2000Z to 2200Z on the 12th.",
     "FAA-CT-8080-2H Figure 15; AC 00-45", { fig: "fig15" });
   Q("w011", "UA.III.A.K3", "(Refer to Figure 15.) What is the valid period of the KMEM TAF?",
-    ["From 1800Z on the 12th to 2400Z on the 13th", "From 1720Z on the 12th to 1324Z", "For 12 hours from issue"],
+    ["From 1800Z on the 12th to 2400Z on the 13th", "From 1720Z on the 12th, when it was issued, to 1324Z on the 13th", "For 12 hours from issue"],
     "1218/1324 is the valid period: day 12 at 1800Z to day 13 at 2400Z. 121720Z is when it was issued.",
     "FAA-CT-8080-2H Figure 15", { fig: "fig15" });
   Q("w012", "UA.III.A.K3", "In a TAF, 'BECMG' means",
@@ -53,7 +53,7 @@
     "BECMG: becoming, a gradual change over the period. TEMPO: temporary fluctuations. FM: from, a rapid change at that time.",
     "AC 00-45");
   Q("w013", "UA.III.A.K3", "A Terminal Aerodrome Forecast (TAF) normally covers an area within",
-    ["5 statute miles of the center of the airport runway complex", "25 statute miles of the airport, including nearby towns", "the whole state, divided into forecast zones"],
+    ["5 statute miles of the center of the airport runway complex", "25 statute miles of the airport, including nearby towns and smaller airports", "the whole state, divided into forecast zones"],
     "A TAF is a forecast for the area within 5 SM of the center of the airport's runway complex, usually for 24 or 30 hours.",
     "AC 00-45");
   Q("w014", "UA.III.A.K1", "Which is an official source of an aviation weather briefing?",
@@ -61,13 +61,13 @@
     "Flight Service provides standard, abbreviated and outlook briefings. aviationweather.gov is another official source.",
     "AIM 7-1; Remote Pilot Study Guide ch. 3a");
   Q("w015", "UA.III.A.K1", "An outlook briefing is meant for a flight that departs",
-    ["more than 6 hours from the time of the briefing", "within 1 hour of the briefing", "only on the same day as the briefing"],
+    ["6 or more hours after the time of the briefing", "within 1 hour of the briefing, when conditions are most accurate", "only on the same day as the briefing"],
     "Request an outlook briefing when departure is 6 or more hours away; a standard briefing closer to the flight.",
     "AIM 7-1");
   Q("w016", "UA.III.A.K5", "ASOS and AWOS stations provide",
     ["automated, continuous weather observations at airports", "forecasts for the next 24 hours at the airport", "NOTAMs and TFRs for the area around the airport"],
     "Automated Surface and Weather Observing Systems report current weather such as wind, visibility, clouds, temperature, dew point and altimeter setting.",
-    "AIM 7-1-12");
+    "AIM ch. 7");
   Q("w017", "UA.III.A.K4", "Which chart shows forecast significant weather such as fronts, freezing levels and turbulence?",
     ["Low-level significant weather (SIGWX) prognostic chart", "Sectional chart", "Winds and temperatures aloft forecast"],
     "Prog charts show forecast weather systems, fronts, freezing levels, turbulence and IFR/MVFR areas.",
@@ -103,7 +103,7 @@
     "Thunderstorms need sufficient water vapor, an unstable lapse rate and an initial lifting action.",
     "Remote Pilot Study Guide ch. 3b; PHAK ch. 12");
   Q("w037", "UA.III.B.K1e", "Which thunderstorm stage is characterized mainly by downdrafts?",
-    ["Dissipating stage", "Cumulus stage", "Mature stage"],
+    ["Dissipating stage", "Cumulus stage, when the storm is building", "Mature stage, after precipitation begins"],
     "Cumulus: updrafts. Mature: precipitation begins, strongest updrafts and downdrafts. Dissipating: downdrafts.",
     "PHAK ch. 12");
   Q("w038", "UA.III.B.K1e", "Which thunderstorm stage begins when precipitation starts falling from the cloud base?",
@@ -111,8 +111,8 @@
     "Rain at the surface marks the mature stage, when the storm is most intense.",
     "PHAK ch. 12");
   Q("w039", "UA.III.B.K1e", "A microburst's downdraft is typically",
-    ["less than 1 mile across with downdrafts that can exceed 6,000 feet per minute, lasting about 15 minutes", "about 10 miles across with gentle sinking air that lasts for several hours", "a gentle sinking of air on the leeward side of hills, lasting a few seconds"],
-    "Microbursts are small, intense downdrafts, usually less than 1 mile in diameter, lasting about 15 minutes, with downdrafts up to 6,000 fpm.",
+    ["less than 1 mile across, with downdrafts up to 6,000 feet per minute, rarely lasting over 15 minutes", "about 10 miles across with gentle sinking air that lasts for several hours", "a gentle sinking of air on the leeward side of hills, lasting a few seconds"],
+    "Microbursts are small, intense downdrafts, usually less than 1 mile in diameter, with downdrafts as strong as 6,000 fpm. An individual microburst seldom lasts longer than 15 minutes.",
     "AIM ch. 7");
   Q("w040", "UA.III.B.K1i", "Which conditions are favorable for radiation fog?",
     ["Clear skies, little or no wind, and a small temperature–dew point spread at night", "Strong winds and warm, moist air moving over colder water", "Moist air being pushed up a mountain slope by the wind"],
@@ -127,7 +127,7 @@
     "A small temperature–dew point spread means the air is near saturation, so fog, mist and low clouds are likely.",
     "PHAK ch. 12");
   Q("w043", "UA.III.B.K1c", "The dew point is",
-    ["the temperature at which air becomes saturated", "the temperature at which water freezes", "the amount of rain expected"],
+    ["the temperature at which air becomes saturated", "the temperature at which water freezes at a given pressure", "the amount of rain expected from clouds over the next hour"],
     "Air cooled to its dew point becomes saturated, and water vapor condenses into dew, fog or clouds.",
     "PHAK ch. 12");
   Q("w044", "UA.III.B.K1c", "Standard sea-level temperature and pressure are",
@@ -151,7 +151,7 @@
     "A front is the boundary between air masses with different properties.",
     "PHAK ch. 12");
   Q("w049", "UA.III.B.K1g", "Structural icing requires",
-    ["visible moisture and temperatures at or below freezing", "dry air and temperatures below 0 °C", "temperatures above 10 °C"],
+    ["visible moisture and temperatures at or below freezing", "dry air and temperatures below 0 °C, with no visible moisture needed", "temperatures above 10 °C and high humidity near the ground"],
     "Ice forms on surfaces when the aircraft flies through visible moisture such as rain or cloud droplets at or below freezing.",
     "PHAK ch. 12");
   Q("w050", "UA.III.B.K1g", "Frost on a small UA's propellers or wings before flight",
@@ -163,19 +163,19 @@
     "Hail can fall from the anvil of a thunderstorm miles away from the main cell.",
     "AIM ch. 7");
   Q("w052", "UA.III.B.K1k", "If thunder can be heard, the remote pilot should assume",
-    ["lightning is close enough to be a hazard and land the aircraft", "the storm is too far away to matter", "it is safe if the aircraft is under 400 feet"],
+    ["lightning is close enough to be a hazard and land the aircraft", "the storm is still too far away to matter as long as the sky overhead is clear", "it is safe to keep flying as long as the aircraft stays under 400 feet AGL"],
     "Lightning can strike miles from a storm. Hearing thunder means you are within striking distance.",
     "Remote Pilot Study Guide ch. 3b");
   Q("w053", "UA.III.B.K1f", "Tornadoes are most often associated with",
-    ["severe thunderstorms", "stable air masses", "radiation fog"],
+    ["severe thunderstorms", "stable air masses with smooth, steady winds", "radiation fog on clear, calm nights"],
     "Tornadoes form from violent thunderstorms. Avoid all severe thunderstorms by a wide margin.",
     "PHAK ch. 12");
   Q("w054", "UA.III.B.K1j", "Visibility for part 107 operations is measured",
-    ["from the control station, at least 3 statute miles", "from the aircraft, at least 3 nautical miles", "at the nearest airport, at least 5 miles"],
+    ["from the control station, at least 3 statute miles", "from the aircraft, at least 3 nautical miles in every direction", "at the nearest airport, at least 5 miles"],
     "Flight visibility is the average slant distance from the control station at which prominent objects can be seen; it must be at least 3 SM.",
     "14 CFR 107.51(c)");
   Q("w055", "UA.III.B.K1b", "A gust front can extend",
-    ["many miles ahead of a thunderstorm, with sudden wind shifts", "only directly beneath the thunderstorm", "only behind the storm, after it passes"],
+    ["many miles ahead of a thunderstorm, with sudden wind shifts", "only directly beneath the thunderstorm, where the heaviest rain is falling", "only behind the storm, after it passes, as the cold air settles in"],
     "Gust fronts from thunderstorm outflow can reach many miles ahead of the storm with sudden, strong wind changes.",
     "AIM ch. 7");
 
@@ -213,7 +213,7 @@
     "A CG outside the manufacturer's limits changes stability and control and can make the aircraft uncontrollable. Keep payloads within the stated CG range.",
     "Remote Pilot Study Guide ch. 4");
   Q("l009", "UA.IV.A.K1b", "Why must a payload be firmly secured to a small UA?",
-    ["A shifting payload moves the CG and can cause loss of control", "Loose payloads create drag, which increases lift", "Only to comply with Remote ID rules"],
+    ["A shifting payload moves the CG and can cause loss of control", "Loose payloads create extra drag, which increases lift and makes the aircraft climb", "Only to comply with the Remote ID rules, which require secured equipment"],
     "Before flight, the remote PIC must ensure any attached object is secure and does not adversely affect flight characteristics or controllability.",
     "14 CFR 107.49(e)");
   Q("l010", "UA.IV.A.K2", "Who is responsible for determining the performance of a small unmanned aircraft?",
@@ -221,7 +221,7 @@
     "The remote PIC must know the aircraft's performance and limits for the planned conditions.",
     "14 CFR 107.19, 107.49", { src: "faa" });
   Q("l011", "UA.IV.A.K2", "On a hot day at a high-elevation site, you should expect your small UA to",
-    ["have reduced performance and shorter battery endurance", "perform better than at sea level", "perform the same as on a cold day"],
+    ["have reduced performance and shorter battery endurance", "perform better than at sea level, because warm air helps the motors", "perform the same as on a cold day, since multirotors aren't affected"],
     "High density altitude means less lift and thrust, so the aircraft works harder and endurance drops.",
     "Remote Pilot Study Guide ch. 8");
   Q("l012", "UA.IV.A.K1a", "As bank angle increases in a level turn, the stall speed",

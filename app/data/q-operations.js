@@ -45,7 +45,7 @@
     "Altitudes below 18,000 feet are stated by separating the thousands and hundreds: 'four thousand five hundred.'",
     "AIM 4-2-9");
   Q("o011", "UA.V.A.K8", "How is the number 9 pronounced in radio communications?",
-    ["'Niner'", "'Nine'", "'Nina'"],
+    ["'Niner'", "'Nine', said clearly and slowly", "'Nina', to avoid confusion with 'five'"],
     "The digit 9 is pronounced 'niner' to avoid confusion with the German 'nein'.",
     "AIM 4-2-8");
   Q("o012", "UA.V.A.K8", "A pilot reports traffic at '2 o'clock.' Where is the traffic?",
@@ -53,7 +53,7 @@
     "Clock positions are relative to the aircraft's nose: 12 is straight ahead, 3 is directly right. 2 o'clock is about 60° to the right.",
     "AIM 4-1-15");
   Q("o013", "UA.V.A.K1", "At an airport with an operating control tower, manned pilots",
-    ["must get clearance from the tower to take off and land", "self-announce their positions on the CTAF", "do not need to use radios in the pattern"],
+    ["must get clearance from the tower to take off and land", "self-announce their positions on the CTAF instead of talking to the tower", "do not need to use radios in the pattern"],
     "Towered airports control takeoffs and landings. A drone flying in that Class D (or higher) airspace needs prior ATC authorization.",
     "AIM 4-3-2; 14 CFR 107.41");
   Q("o014", "UA.V.A.K2", "(Refer to Figure 22, area 2.) At Coeur d'Alene, which frequency should be used as the CTAF to monitor airport traffic?",
@@ -99,7 +99,7 @@
     "Aircraft hold on the side with the solid lines. Remote pilots operating at airports should understand these markings.",
     "AIM 2-3-5");
   Q("o035", "UA.V.B.K8", "A rotating beacon flashing white and green identifies",
-    ["a lighted land airport", "a water airport", "a heliport"],
+    ["a lighted land airport", "a lighted water airport (seaplane base)", "a lighted heliport"],
     "White/green: land airport. White/yellow: water airport. Green/yellow/white: heliport. Dual-peaked white between green: military airport.",
     "AIM 2-1-9");
   Q("o036", "UA.V.B.K8", "A rotating beacon flashing white and yellow identifies",
@@ -151,7 +151,7 @@
     "Elevation in feet MSL, then lighting ('*L' = lighting limitations, see Chart Supplement), then the longest runway in hundreds of feet.",
     "Sectional Chart Legend");
   Q("o048", "UA.V.B.K1", "On a sectional chart, a magenta airport symbol means the airport",
-    ["has no control tower", "has a control tower", "is private"],
+    ["has no control tower", "has an operating control tower", "is a private airport not open to the public"],
     "Blue airport symbols indicate a control tower; magenta symbols indicate no tower.",
     "Sectional Chart Legend");
   Q("o049", "UA.V.B.K1", "On a sectional chart, 'Pvt' or the letter R in a circle indicates",
@@ -159,7 +159,7 @@
     "Private airports are labeled (Pvt). The R in a circle marks private-use or restricted landing areas, where manned aircraft may be operating.",
     "Sectional Chart Legend");
   Q("o050", "UA.V.B.K1", "On a sectional chart, an anchor symbol at an airport indicates",
-    ["a seaplane base", "a marina", "a lighthouse"],
+    ["a seaplane base", "a marina where floatplanes may dock", "a lighthouse used as a visual checkpoint"],
     "Seaplane bases are shown with an anchor symbol.",
     "Sectional Chart Legend");
   Q("o051", "UA.V.B.K2", "When flying near a towered airport with ATC authorization, a remote pilot should",
@@ -167,12 +167,12 @@
     "Remote pilots should understand tower communications so they know where manned traffic is. Unnecessary transmissions on tower frequencies should be avoided.",
     "Remote Pilot Study Guide ch. 7");
   Q("o052", "UA.V.B.K7", "If your small UA collides with a bird, the collision should be",
-    ["reported to the FAA Wildlife Strike Database", "reported to the NTSB within 10 days", "not reported"],
+    ["reported to the FAA Wildlife Strike Database", "reported to the NTSB within 10 days, like any accident", "not reported, since birds are not aircraft or property"],
     "The FAA encourages reporting all wildlife strikes. Birds of prey sometimes attack drones.",
     "AIM ch. 7");
   Q("o053", "UA.V.B.K7", "To reduce the risk of bird strikes, a remote pilot should",
-    ["avoid flying near bird habitats such as wildlife refuges and landfills, and descend if birds approach", "fly faster near birds so the aircraft spends less time in the area", "climb above any birds that approach, since birds usually dive to escape"],
-    "Most birds fly at low altitude and dive when threatened. Avoid known concentrations and give them room.",
+    ["avoid flying near known bird concentrations such as wildlife refuges, landfills and nesting areas", "fly toward the birds to scare them away from the area before continuing the mission", "fly low over open water and fields, since birds rarely gather in those places"],
+    "Avoid areas where birds concentrate and give birds plenty of room. Some birds, especially birds of prey, will attack drones.",
     "AIM ch. 7");
 
   /* ---------- UA.V.C Emergency Procedures ---------- */
@@ -209,7 +209,7 @@
     "Radio frequency interference from other transmitters and structures can degrade or break the control link.",
     "Remote Pilot Study Guide ch. 5");
   Q("o068", "UA.V.C.K2", "A lithium battery is swollen ('puffy'). You should",
-    ["not use or charge it, and dispose of it properly", "fly it once more and then replace it", "charge it at a lower rate"],
+    ["not use or charge it, and dispose of it properly", "fly it once more on a short flight, then replace it", "charge it at a lower rate until the swelling goes down"],
     "Swelling indicates internal damage that can lead to thermal runaway and fire.",
     "Remote Pilot Study Guide ch. 5; FAA SAFO 15010");
   Q("o069", "UA.V.C.K2b", "Which is a safe practice for charging lithium batteries?",
@@ -217,7 +217,7 @@
     "Use the manufacturer's charger, let batteries cool before charging, and never leave them unattended.",
     "Remote Pilot Study Guide ch. 5");
   Q("o070", "UA.V.C.K2a", "When traveling on a passenger airliner with spare lithium drone batteries, they should be",
-    ["carried in carry-on baggage with terminals protected", "packed in checked baggage", "fully charged and loose in a bag"],
+    ["carried in carry-on baggage with terminals protected", "packed in checked baggage, where the cargo hold can contain a fire", "fully charged and loose in a bag, so they are ready to use on arrival"],
     "Spare lithium batteries must go in carry-on baggage, protected from short circuit, so a fire can be noticed and handled by the crew.",
     "49 CFR 175.10; FAA PackSafe");
   Q("o071", "UA.V.C.K2d", "What is thermal runaway in a lithium battery?",
@@ -225,7 +225,7 @@
     "Damage, overcharging or short circuits can trigger thermal runaway, which is hard to extinguish.",
     "FAA SAFO 15010; Remote Pilot Study Guide ch. 5");
   Q("o072", "UA.V.C.K2c", "Cold temperatures affect lithium batteries by",
-    ["reducing capacity and voltage, which shortens flight time", "increasing flight time, because cold air is denser", "having no effect if the battery is fully charged"],
+    ["reducing capacity and voltage, which shortens flight time", "increasing flight time, because cold air is denser and gives more lift to the props", "having no effect at all, as long as the battery was fully charged before takeoff"],
     "Cold batteries deliver less power and can sag in voltage under load. Keep them warm before flight and plan shorter flights.",
     "Remote Pilot Study Guide ch. 5");
   Q("o073", "UA.V.C.K6", "Before flying over people, the remote PIC's emergency plan should include",
@@ -247,11 +247,11 @@
     "Impulsivity: 'Do something quickly!' Antidote: 'Not so fast. Think first.'",
     "PHAK ch. 2", { src: "faa" });
   Q("o082", "UA.V.D.K4", "What is the antidote for the 'anti-authority' hazardous attitude?",
-    ["'Follow the rules. They are usually right.'", "'It could happen to me.'", "'Not so fast. Think first.'"],
+    ["'Follow the rules. They are usually right.'", "'It could happen to me. Accidents happen to careful pilots too.'", "'Not so fast. Think first.'"],
     "Anti-authority: 'Don't tell me.' Antidote: 'Follow the rules.'",
     "PHAK ch. 2");
   Q("o083", "UA.V.D.K4", "A remote pilot thinks 'accidents happen to other people, not me.' This is the hazardous attitude of",
-    ["Invulnerability", "Resignation", "Macho"],
+    ["Invulnerability", "Resignation, or 'What's the use?'", "Macho, or 'I can do it'"],
     "Invulnerability: 'It won't happen to me.' Antidote: 'It could happen to me.'",
     "PHAK ch. 2");
   Q("o084", "UA.V.D.K4", "A remote pilot loses link and thinks 'What's the use, there's nothing I can do.' This is",
@@ -271,7 +271,7 @@
     "Risk management identifies hazards and reduces risk before it leads to an accident.",
     "Remote Pilot Study Guide ch. 10", { src: "faa" });
   Q("o088", "UA.V.D.K5", "The PAVE checklist helps the remote pilot identify risks in four areas:",
-    ["Pilot, Aircraft, enVironment, External pressures", "Plan, Act, Verify, Evaluate", "Power, Altitude, Visibility, Equipment"],
+    ["Pilot, Aircraft, enVironment, External pressures", "Plan, Act, Verify, Evaluate: the four steps of every flight operation", "Power, Altitude, Visibility, Equipment"],
     "PAVE: Pilot-in-command, Aircraft, enVironment, External pressures.",
     "PHAK ch. 2; Risk Management Handbook");
   Q("o089", "UA.V.D.K1", "The DECIDE model of decision-making begins with",
@@ -291,7 +291,7 @@
     "Crews should agree on standard phrases, use clear communication, and confirm understanding.",
     "14 CFR 107.33; Remote Pilot Study Guide ch. 6");
   Q("o093", "UA.V.D.K5", "Risk is assessed by considering",
-    ["the likelihood of an event and the severity of its outcome", "only the cost of replacing the drone", "only the weather forecast for the flight"],
+    ["the likelihood of an event and the severity of its outcome", "only the cost of replacing the drone and its camera if the aircraft is lost", "only the weather forecast for the flight, since weather causes most accidents"],
     "A risk assessment matrix combines likelihood and severity to rate risk.",
     "PHAK ch. 2; Risk Management Handbook");
   Q("o094", "UA.V.D.K1", "Which is an example of an external pressure on a remote pilot?",
@@ -299,7 +299,7 @@
     "External pressures such as deadlines, clients and pride can push pilots into poor decisions.",
     "PHAK ch. 2");
   Q("o095", "UA.V.D.K3", "Complacency is most likely during",
-    ["routine, repetitive operations", "a pilot's first flight", "emergencies"],
+    ["routine, repetitive operations", "a pilot's first few flights with a new aircraft", "emergencies, when the pilot is under stress"],
     "Familiar, repeated tasks can lead to complacency and missed checks. Use checklists every time.",
     "PHAK ch. 2");
 
@@ -321,11 +321,11 @@
     "Hyperventilation is excessive breathing, often from stress. Slow the breathing rate, talk aloud, or breathe into a bag.",
     "PHAK ch. 17");
   Q("o104", "UA.V.E.K4", "To correct hyperventilation, a person should",
-    ["slow the breathing rate, for example by talking aloud", "breathe faster to raise oxygen levels", "drink caffeine to stay alert"],
+    ["slow the breathing rate, for example by talking aloud", "breathe faster and deeper to raise the oxygen level in the blood", "drink caffeine to stay alert until the symptoms go away on their own"],
     "Slowing breathing restores the carbon dioxide balance.",
     "PHAK ch. 17");
   Q("o105", "UA.V.E.K1", "On a hot day, which is an early symptom of dehydration?",
-    ["Headache, fatigue and dizziness", "Feeling cold", "Improved concentration"],
+    ["Headache, fatigue and dizziness", "Feeling cold and shivering", "Improved concentration and alertness"],
     "Drink water regularly, take breaks in the shade, and watch for headache, cramps and dizziness.",
     "PHAK ch. 17; Remote Pilot Study Guide ch. 9");
   Q("o106", "UA.V.E.K1", "Heatstroke is",
@@ -333,7 +333,7 @@
     "Heatstroke follows untreated heat exhaustion and requires immediate medical attention.",
     "PHAK ch. 17");
   Q("o107", "UA.V.E.K5", "Which describes acute stress?",
-    ["An immediate reaction to a real or perceived threat", "Long-term stress from ongoing problems", "Stress that improves performance indefinitely"],
+    ["An immediate reaction to a real or perceived threat", "Long-term stress from ongoing problems at home or work", "Stress that improves performance no matter how long it lasts"],
     "Acute stress is short-term and immediate; chronic stress builds over time and can be dangerous for flight.",
     "PHAK ch. 17");
   Q("o108", "UA.V.E.K6", "What is the most effective way to scan the sky for traffic?",
@@ -341,7 +341,7 @@
     "The eyes need to stop and focus. Scan in segments of about 10°, looking at each for about 1 second.",
     "AIM 8-1-6", { src: "faa" });
   Q("o109", "UA.V.E.K6", "An aircraft on a collision course with you will appear to",
-    ["have no apparent movement but grow larger", "move quickly across your field of view", "change color"],
+    ["have no apparent movement but grow larger", "move quickly across your field of view while staying the same size", "change color"],
     "A target that stays in the same spot relative to you while getting bigger is on a collision course.",
     "AIM 8-1-8");
   Q("o110", "UA.V.E.K8", "How long does it take for the eyes to fully adapt to darkness?",
@@ -349,7 +349,7 @@
     "Full dark adaptation takes about 30 minutes. A bright light can ruin it instantly.",
     "PHAK ch. 17", { src: "faa" });
   Q("o111", "UA.V.E.K8", "At night, the best way to see a dim object is to",
-    ["look slightly to the side of it (off-center viewing)", "stare directly at it", "use a bright white flashlight first"],
+    ["look slightly to the side of it (off-center viewing)", "stare directly at it, since the center of the eye sees best at night", "use a bright white flashlight first to help your eyes find it"],
     "The center of the eye has a night blind spot. Looking 5 to 10 degrees off center uses the rods, which see better in the dark.",
     "PHAK ch. 17");
   Q("o112", "UA.V.E.K9", "Staring at a single light against a dark background can make it seem to move. This illusion is",
@@ -395,7 +395,7 @@
     "Part 107 does not require a certificated mechanic. Follow the manufacturer's guidance. Category 4 aircraft have specific maintenance rules.",
     "Remote Pilot Study Guide ch. 12; 14 CFR 107.140");
   Q("o125", "UA.V.F.K6", "A preflight inspection before a night flight should include",
-    ["checking that the anti-collision lights work and are visible", "removing the lights to save weight and battery power", "only checking the battery, since lights are optional"],
+    ["checking that the anti-collision lights work and are visible", "removing the anti-collision lights to save weight and extend battery life", "only checking the battery, since lights are optional when flying alone"],
     "Before a night flight, verify the anti-collision lighting functions and meets the 3-SM visibility requirement.",
     "14 CFR 107.29; AC 107-2A");
   Q("o126", "UA.V.F.K7", "Before a Category 2 operation, the remote PIC should check the manufacturer's",

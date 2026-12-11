@@ -3,7 +3,7 @@
 A phone app for studying for the FAA **Part 107 Remote Pilot** knowledge test (the "UAG" test at PSI).
 It is built like our other phone apps: a plain HTML/CSS/JavaScript web app (PWA) that installs on an iPhone from Safari, works offline and updates itself. No accounts; nothing is sent anywhere.
 
-**Status:** working app, version 1.0.0. 346 questions, 17 lessons and 85 flashcards, written from the current regulations and FAA publications and checked automatically. **None of it has been proofread by a person yet.** See "Content and proofreading" below.
+**Status:** working app, version 1.1.0. 346 questions, 17 lessons and 85 flashcards, written from the current regulations and FAA publications and checked automatically. **None of it has been proofread by a person yet.** See "Content and proofreading" below.
 
 ## What's in it
 
@@ -16,6 +16,7 @@ It is built like our other phone apps: a plain HTML/CSS/JavaScript web app (PWA)
   - The timer runs on the real clock: leaving or closing the app doesn't pause it, and the test submits itself when time runs out. An unfinished test resumes where you left off.
   - **Retakes get new questions:** each test uses the questions that have gone longest without appearing on a test (the bank covers several full tests before anything repeats).
   - Results: pass/fail, score by area, and every missed question with the right answer, explanation and source. One tap turns the misses into a practice set.
+- **Helpful test tips** (Study, Tests and More): the answer-choice patterns in the FAA's 46 sample questions, with how much to trust each (the longest answer is right 48% of the time vs. 33% by chance; absolute words like "always/never/only" are in wrong answers 22% vs. right 9%; wrong answers that swap MSL/AGL or true/magnetic; look-alike numbers), and test-day strategy.
 - **Study tab:** the 5 areas and 17 topics of the FAA's Airman Certification Standards, each with a short lesson, practice questions, flashcards and your recent accuracy. Also: **Mistakes to review**, **Saved** (starred) questions, the **FAA's 46 published sample questions** (original wording), **Chart Lab** (36 sectional chart and figure questions) and **Quick Facts**.
 - **Chart Lab and figures:** questions use the real figures from the FAA testing supplement (FAA-CT-8080-2H), the booklet you get at the test center. Tap a figure to open it full screen; zoom with + / − or double-tap.
 - **Quick Facts:** 85 flip cards for the numbers to memorize (400 feet, 100 mph, 3 SM / 500 / 2,000, 10 days / $500, 24 calendar months…), with their own spaced repetition.
@@ -58,7 +59,7 @@ node scripts/check-data.js                # validates every question, lesson, fl
 node scripts/test-engine.js               # tests spaced repetition, test building and scoring
 ```
 
-`check-data.js` checks: unique ids, exactly 3 choices with no duplicates, valid ACS codes that map to a topic, an explanation and a source on every question, every figure exists and is listed in `sw.js`, every topic has questions and a lesson, enough questions in every area for retakes, matching versions, and that the correct answer isn't a giveaway by being much longer than the wrong ones.
+`check-data.js` checks: unique ids, exactly 3 choices with no duplicates, valid ACS codes that map to a topic, an explanation and a source on every question, every figure exists and is listed in `sw.js`, every topic has questions and a lesson, enough questions in every area for retakes, and matching versions. It also compares the answer-choice patterns of the app's own questions with the FAA samples and fails if the correct answer is the longest choice in more than 55% of questions or the shortest in under 15% (the FAA samples: 48% and 24%), so new questions can't make the bank guessable.
 
 ## Files
 
@@ -72,6 +73,7 @@ node scripts/test-engine.js               # tests spaced repetition, test buildi
 | `app/data/q-*.js` | Questions by area. Format: `Q(id, ACS code, question, [correct, wrong, wrong], explanation, source, {fig, src})`. The correct answer is always written first; the app shuffles the order on screen |
 | `app/data/q-faa-samples.js` | FAA sample questions not covered elsewhere (others carry `src: "faa"` in their area file) |
 | `app/data/lessons.js`, `app/data/facts.js` | Topic lessons and Quick Facts flashcards |
+| `app/data/tips.js` | Helpful test tips |
 | `app/fig/` | Figures from FAA-CT-8080-2H (public domain), cropped |
 | `app/sw.js` | Offline support and automatic updates (network first; figures from the saved copy) |
 | `app/manifest.webmanifest`, `app/icons/` | App name and icons for the Home Screen |
@@ -82,5 +84,7 @@ node scripts/test-engine.js               # tests spaced repetition, test buildi
 
 - Every question has an ACS code (e.g. `UA.I.B.K3`), an explanation and a source to check it against. Regulation answers were checked against the eCFR text in `source/faa/`. Chart answers were checked against the figures.
 - The FAA publishes its 46 sample questions but **no answer key**; the answers and explanations here are the app's own.
-- Still to do before relying on it: **a person should proofread every question**, starting with Regulations (48% of the test) and the FAA samples. Known item: the correct answer is still the longest choice in about 60% of questions (it was 72%, and the worst cases have been rewritten). The checker warns on any new giveaway.
+- **Answer-choice balance:** the app's own questions match the FAA samples' patterns: the correct answer is the longest choice in 47% (FAA 48%) and the shortest in 23% (FAA 24%), and on number questions the middle value is right about a third of the time. Wrong answers were rewritten to be plausible and similar in length.
+- **Review, December 2026:** every question was re-read and checked against the eCFR text and the figures. Fixed: night position lights (an aircraft flying toward you shows red on *your right*; the question, lesson and flashcard had it reversed), microburst downdrafts (up to 6,000 fpm, not more), bird-strike advice (the answer said to descend while the explanation said birds dive), "up to 1 year" for refusing an alcohol test, the outlook briefing time (6 or more hours), a wrong answer that was partly true (same-state delivery), and six citations (107.12(a)(2), 107.71, 107.140(c), AIM ch. 7).
+- Still to do before relying on it: **a person should proofread every question**, starting with Regulations (48% of the test) and the FAA samples.
 - The real test now shows images from current sectional charts. The app's chart questions use the supplement's figures; reading any sectional is the same skill, but practicing with a current chart (free from faa.gov) helps too.

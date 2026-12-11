@@ -52,7 +52,7 @@ window.FACTS = [
   ["k49", "UA.II.A", "MTR with 4 digits (VR1667)", "At or below 1,500 ft AGL"],
   ["k50", "UA.II.A", "Stadium TFR", "3 NM, up to 3,000 ft AGL, 1 hour before to 1 hour after"],
   ["k51", "UA.II.A", "Warning area", "Hazardous activity beyond 3 NM offshore"],
-  ["k52", "UA.II.B", "Red light on left, green on right", "Manned aircraft heading toward you"],
+  ["k52", "UA.II.B", "You see red on your right, green on your left", "Manned aircraft heading toward you"],
   ["k53", "UA.II.B", "Where to check NOTAMs", "Flight Service: 1800wxbrief.com or 1-800-WX-BRIEF"],
   ["k54", "UA.III.A", "OVC007", "Overcast at 700 ft AGL"],
   ["k55", "UA.III.A", "METAR wind direction reference", "True north"],

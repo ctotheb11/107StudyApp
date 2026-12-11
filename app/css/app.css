@@ -287,3 +287,7 @@ table.areas td.num { text-align: right; font-variant-numeric: tabular-nums; whit
 input[type=date], select {
   font: inherit; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
 }
+
+/* Helpful test tips */
+.tip p { margin: 6px 0 0; }
+.tip-stat { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(47, 111, 222, .08); border-left: 3px solid var(--blue); font-size: 14px; }

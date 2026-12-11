@@ -18,7 +18,7 @@
     "Class D airspace is outlined by a dashed blue line. The ceiling is shown in a dashed blue box in hundreds of feet MSL.",
     "Sectional Chart Legend");
   Q("a004", "UA.II.A.K1d", "A dashed magenta line around an airport shows",
-    ["Class E airspace that begins at the surface", "Class D airspace", "a Military Operations Area"],
+    ["Class E airspace that begins at the surface", "Class D airspace around a part-time tower", "a Military Operations Area that is active today"],
     "A dashed magenta line marks a Class E surface area, which requires ATC authorization for part 107 operations.",
     "Sectional Chart Legend; 14 CFR 107.41");
   Q("a005", "UA.II.A.K1d", "A faded magenta (vignette) band on a sectional chart shows where",
@@ -26,7 +26,7 @@
     "The magenta vignette marks where Class E starts at 700 feet AGL. A blue vignette marks where Class E starts at 1,200 feet AGL. Below those floors is Class G.",
     "Sectional Chart Legend");
   Q("a006", "UA.II.A.K1e", "Inside a magenta-shaded area away from any airport surface area, the airspace from the surface to 700 feet AGL is",
-    ["Class G, and no ATC authorization is needed", "Class E, and ATC authorization is needed", "Class D"],
+    ["Class G, and no ATC authorization is needed", "Class E, and ATC authorization is needed to fly there", "Class D, because it surrounds a nearby towered airport"],
     "Inside the magenta vignette, Class E starts at 700 feet AGL. Below 700 feet it is Class G, so part 107 flights under 400 feet need no authorization.",
     "Sectional Chart Legend; 14 CFR 107.41");
   Q("a007", "UA.II.A.K1b", "Class C airspace around an airport usually consists of",
@@ -54,7 +54,7 @@
     "Class B surrounds the busiest airports, usually from the surface to 10,000 feet MSL, shaped like an upside-down wedding cake.",
     "AIM 3-2-3");
   Q("a013", "UA.II.A.K1d", "The floor of Class E airspace inside a blue-shaded (vignette) area is",
-    ["1,200 feet AGL", "700 feet AGL", "the surface"],
+    ["1,200 feet AGL", "700 feet AGL, as with the magenta shading", "the surface, like the dashed magenta line"],
     "A blue vignette marks Class E that starts at 1,200 feet AGL. Below that is Class G.",
     "Sectional Chart Legend");
   Q("a014", "UA.II.A.K2", "A Military Operations Area (MOA) is airspace where",
@@ -62,7 +62,7 @@
     "MOAs separate military training from IFR traffic. VFR and drone flights are not prohibited, but pilots should check whether the MOA is active and use extreme caution.",
     "AIM 3-4-5");
   Q("a015", "UA.II.A.K2", "Flight in a prohibited area such as P-56 over Washington, D.C. is",
-    ["not allowed for any aircraft without permission", "allowed below 400 feet AGL", "allowed with LAANC authorization"],
+    ["not allowed for any aircraft without permission", "allowed below 400 feet AGL if you stay away from buildings", "allowed with an ATC authorization through LAANC"],
     "Prohibited areas ban flight for security or national welfare reasons. Small UA may not operate there without permission.",
     "AIM 3-4-2; 14 CFR 107.45");
   Q("a016", "UA.II.A.K2", "A restricted area contains",
@@ -82,7 +82,7 @@
     "Controlled firing area activity is suspended immediately when spotter aircraft, radar or ground lookouts see an aircraft approaching, so they are not charted.",
     "AIM 3-4-8");
   Q("a020", "UA.II.A.K3", "A Military Training Route labeled 'VR1667' (four digits) is flown",
-    ["at or below 1,500 feet AGL", "above 1,500 feet AGL", "only at night"],
+    ["at or below 1,500 feet AGL", "above 1,500 feet AGL on every segment of the route", "only at night, when civil traffic is light"],
     "MTRs with four-digit numbers have no segment above 1,500 feet AGL. Three-digit routes have one or more segments above 1,500 feet AGL. VR = visual rules, IR = instrument rules.",
     "AIM 3-5-2");
   Q("a021", "UA.II.A.K3", "Why should a remote pilot be cautious near a Military Training Route?",
@@ -132,7 +132,7 @@
     "No ATC authorization is needed in Class G, but you must not interfere with airport traffic. Monitoring the CTAF helps you know where manned aircraft are.",
     "14 CFR 107.43; Remote Pilot Study Guide ch. 7");
   Q("a043", "UA.II.B.K5", "A remote pilot can get NOTAMs through",
-    ["a Flight Service briefing such as 1800wxbrief.com", "the sectional chart legend", "the local airport's website only"],
+    ["a Flight Service briefing such as 1800wxbrief.com", "the sectional chart legend and its special use airspace table", "the local airport's website, which lists all active NOTAMs"],
     "NOTAMs are available from Flight Service (1800wxbrief.com or 1-800-WX-BRIEF) and the FAA NOTAM system.",
     "AIM 5-1-3");
   Q("a044", "UA.II.B.K5", "Temporary Flight Restrictions are announced through",
@@ -150,9 +150,9 @@
   Q("a047", "UA.II.B.K4g", "A major hazard when flying near power lines is",
     ["wires are hard to see and may not be marked, especially against a busy background", "power lines attract lightning, even in clear weather", "power lines are always inside restricted airspace"],
     "Wires and guy wires are very hard to see. Plan around them and keep a safe distance.",
-    "AIM 7-6-11");
+    "AIM ch. 7");
   Q("a048", "UA.II.B.K4e", "If a laser illuminates you or your aircraft during flight, you should",
-    ["report it to the FAA or law enforcement as soon as possible", "continue the flight and ignore it", "report it only if the drone is damaged"],
+    ["report it to the FAA or law enforcement as soon as possible", "continue the flight and ignore it, since lasers can't harm a small UA", "report it only if the drone is damaged or the camera sensor is burned"],
     "Laser illumination should be reported to ATC or the FAA. Lasers can cause temporary blindness and distraction.",
     "AIM ch. 7");
   Q("a049", "UA.II.B.K4d", "Precipitation static (P-static) can",
@@ -171,16 +171,16 @@
     ["Unmarked wires and short towers under 200 feet", "Tall television towers more than 1,000 feet AGL", "Runway edges at airports with an operating control tower"],
     "Short structures and wires often have no lights, so scout the area in daylight before a night flight.",
     "AC 107-2A");
-  Q("a053", "UA.II.B.K9", "At night you see a manned aircraft's steady red light on the left and steady green light on the right. The aircraft is",
+  Q("a053", "UA.II.B.K9", "At night you see a manned aircraft's steady red and green position lights side by side, with the green light on your left and the red light on your right. The aircraft is",
     ["flying toward you", "flying away from you", "crossing from left to right"],
-    "A red position light is on the left wing tip and green on the right. Seeing red on your left and green on your right means the aircraft is heading toward you.",
+    "Red is on the aircraft's left wingtip and green on its right. When an aircraft faces you, its left side is on your right, so red on your right and green on your left means it is heading toward you.",
     "PHAK ch. 17; AIM 4-3-23");
   Q("a054", "UA.II.B.K9", "At night you see only a steady white light on a manned aircraft. The aircraft is most likely",
-    ["moving away from you", "headed toward you", "on the ground"],
+    ["moving away from you", "headed directly toward you at low altitude", "on the ground with its engine running"],
     "The white position light is on the tail. Seeing only the white light means the aircraft is heading away from you.",
     "PHAK ch. 17");
   Q("a055", "UA.II.B.K10", "Anti-collision lights on a small UA flying at night must be visible for at least",
-    ["3 statute miles", "1 statute mile", "5 statute miles"],
+    ["3 statute miles", "1 statute mile", "2 statute miles"],
     "Night and civil-twilight operations require anti-collision lights visible for at least 3 statute miles with a flash rate sufficient to avoid a collision.",
     "14 CFR 107.29");
   Q("a056", "UA.II.B.K1", "Which is a part 107 weather minimum?",
@@ -190,9 +190,9 @@
   Q("a057", "UA.II.B.K4a", "Which is a common causal factor in aircraft accidents?",
     ["Failure to see and avoid other aircraft and obstacles", "Too much preflight planning, which leads to rushed flights", "Flying in calm winds, which makes pilots less alert"],
     "Many accidents involve failure to see and avoid, poor preflight planning, and pressure to complete the flight.",
-    "AIM 7-6; Remote Pilot Study Guide");
+    "AIM ch. 7; Remote Pilot Study Guide ch. 10");
   Q("a058", "UA.II.B.K4c", "A manned pilot asks another aircraft to do an emergency airborne inspection of their landing gear. As a remote pilot you should",
-    ["not attempt it; keep clear of manned aircraft", "fly close to help inspect", "climb above 400 feet to assist"],
+    ["not attempt it; keep clear of manned aircraft", "fly close to the aircraft to help inspect the landing gear", "climb above 400 feet AGL to get a better view and assist"],
     "Small UA must yield to all aircraft and must not create a collision hazard. Emergency airborne inspections are for manned aircraft coordinated with ATC.",
     "14 CFR 107.37; AIM ch. 7");
 

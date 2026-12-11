@@ -1,12 +1,12 @@
 /* 107 Ready service worker: works offline, and picks up new versions on its own.
    Bump VERSION (and APP_VERSION in js/app.js) every time you publish a change. */
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const CACHE = "part107-" + VERSION;
 const FILES = [
   "./", "./index.html", "./css/app.css", "./manifest.webmanifest",
   "./js/engine.js", "./js/app.js",
   "./data/meta.js", "./data/q-regulations.js", "./data/q-airspace.js", "./data/q-weather-loading.js",
-  "./data/q-operations.js", "./data/q-faa-samples.js", "./data/lessons.js", "./data/facts.js",
+  "./data/q-operations.js", "./data/q-faa-samples.js", "./data/lessons.js", "./data/facts.js", "./data/tips.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./fig/fig02.jpg", "./fig/fig12.jpg", "./fig/fig15.jpg", "./fig/fig20.jpg", "./fig/fig21.jpg",
   "./fig/fig22.jpg", "./fig/fig23.jpg", "./fig/fig26.jpg", "./fig/fig59.jpg",

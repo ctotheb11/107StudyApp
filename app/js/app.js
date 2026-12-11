@@ -3,7 +3,7 @@
    When you change any app file, bump APP_VERSION here AND VERSION in sw.js so phones pick up the update. */
 "use strict";
 
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.1.0";
 const TERMS_VERSION = 1;
 const STORE_KEY = "part107.v1";
 
@@ -99,7 +99,7 @@ function tab(name) { go(name, {}, { root: true }); }
 function render() {
   stopTimer();
   document.body.classList.toggle("in-test", current.name === "test");
-  const tabName = { home: "home", study: "study", task: "study", tests: "tests", results: "tests", progress: "progress", more: "more" }[current.name];
+  const tabName = { home: "home", study: "study", task: "study", tips: "study", tests: "tests", results: "tests", progress: "progress", more: "more" }[current.name];
   $$("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tabName));
   const main = $("#main");
   main.innerHTML = "";
@@ -422,6 +422,7 @@ SCREENS.study = (el) => {
   el.innerHTML = `
     <h1>Study</h1>
     <div class="list">
+      <button data-act="tips"><span style="font-size:20px">💡</span><div class="grow"><div class="li-title">Helpful test tips</div><div class="li-sub">Answer-choice patterns and test-day strategy</div></div><span class="chev">›</span></button>
       <button data-act="mistakes"><span style="font-size:20px">↺</span><div class="grow"><div class="li-title">Mistakes to review</div><div class="li-sub">Your most recent misses</div></div>${S.mistakes.length ? `<span class="badge">${S.mistakes.length}</span>` : ""}<span class="chev">›</span></button>
       <button data-act="saved"><span style="font-size:20px">★</span><div class="grow"><div class="li-title">Saved questions</div><div class="li-sub">Questions you starred</div></div>${savedCount ? `<span class="pill">${savedCount}</span>` : ""}<span class="chev">›</span></button>
       <button data-act="faa"><span style="font-size:20px">🏛</span><div class="grow"><div class="li-title">FAA sample questions</div><div class="li-sub">The FAA's ${faaCount} published samples</div></div><span class="chev">›</span></button>
@@ -444,6 +445,7 @@ SCREENS.study = (el) => {
     if (!b) return;
     if (b.dataset.task) return go("task", { task: b.dataset.task });
     const act = b.dataset.act;
+    if (act === "tips") go("tips");
     if (act === "mistakes") startLearn("Mistakes", S.mistakes.filter((id) => QB.byId[id]).slice(0, 20), "mistakes");
     if (act === "saved") startLearn("Saved", E.shuffle(Object.keys(S.saved).filter((id) => QB.byId[id])), "saved");
     if (act === "faa") startLearn("FAA Samples", BANK.filter((q) => q.src === "faa").map((q) => q.id), "faa");
@@ -697,6 +699,7 @@ SCREENS.tests = (el) => {
       <button class="btn secondary" data-n="20">Start mini test</button>
     </div>
     <p class="muted small">The real test also has 5 unscored trial questions (65 on screen). Since October 26, 2026 some questions show images from current sectional charts; practice those in Chart Lab.</p>
+    <button class="btn secondary" data-act="tips" style="margin-bottom:14px">💡 Helpful test tips</button>
     ${hist.length ? `<h2>History</h2><div class="list">${hist.map((r, k) => {
       const idx = S.tests.length - 1 - k;
       const p = r.right / r.total;
@@ -710,6 +713,7 @@ SCREENS.tests = (el) => {
     if (b.dataset.n) confirmStartTest(Number(b.dataset.n));
     if (b.dataset.idx !== undefined) go("results", { idx: Number(b.dataset.idx) });
     if (b.dataset.act === "resume") go("test");
+    if (b.dataset.act === "tips") go("tips");
   };
 };
 
@@ -809,6 +813,7 @@ SCREENS.more = (el) => {
     </div>
     <div class="list">
       <button data-act="about"><div class="grow"><div class="li-title">About the test</div><div class="li-sub">Format, weights, what changed in 2025 and 2026</div></div><span class="chev">›</span></button>
+      <button data-act="tips"><div class="grow"><div class="li-title">Helpful test tips</div><div class="li-sub">Answer-choice patterns and test-day strategy</div></div><span class="chev">›</span></button>
       <button data-act="terms"><div class="grow"><div class="li-title">Disclaimer and sources</div><div class="li-sub">Read before relying on this app</div></div><span class="chev">›</span></button>
       <button data-act="backup"><div class="grow"><div class="li-title">Back up progress</div><div class="li-sub">Save a file you can restore later</div></div><span class="chev">›</span></button>
       <button data-act="restore"><div class="grow"><div class="li-title">Restore from a backup</div></div><span class="chev">›</span></button>
@@ -825,6 +830,7 @@ SCREENS.more = (el) => {
     if (!b) return;
     const act = b.dataset.act;
     if (act === "about") go("about");
+    if (act === "tips") go("tips");
     if (act === "terms") go("terms");
     if (act === "backup") backup();
     if (act === "restore") $("#restorefile").click();
@@ -863,6 +869,21 @@ SCREENS.about = (el) => {
         <li>Stay current with free online recurrent training every 24 calendar months.</li></ul>
       <div class="refs">Sources: PSI UAG Candidate Information Bulletin (eff. Sep 29, 2025); FAA Airman Testing Community Advisories (Aug 2025, Oct 2026, Nov 2026); FAA test statistics 2025.</div>
     </div>`;
+  el.onclick = (e) => { if (e.target.closest("[data-act=back]")) back(); };
+};
+SCREENS.tips = (el) => {
+  const T = window.TIPS;
+  el.innerHTML = `${topbar()}
+    <h1>Helpful test tips</h1>
+    <p class="muted">${esc(T.intro)}</p>
+    ${T.sections.map((s) => `
+      <h2>${esc(s.h)}</h2>
+      ${s.note ? `<p class="muted small">${esc(s.note)}</p>` : ""}
+      ${s.items.map((it) => `<div class="card tip">
+        <b>${esc(it.title)}</b>
+        ${it.stat ? `<div class="tip-stat">${esc(it.stat)}</div>` : ""}
+        <p>${esc(it.tip)}</p></div>`).join("")}`).join("")}
+    <p class="muted small">Pattern figures are from the FAA's 46 published sample questions (August 2021). The FAA publishes no answer key, so they use this app's answers, and 46 questions is a small sample.</p>`;
   el.onclick = (e) => { if (e.target.closest("[data-act=back]")) back(); };
 };
 SCREENS.terms = (el) => {

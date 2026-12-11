@@ -86,10 +86,37 @@ const appVer = fs.readFileSync(path.join(APP, "js/app.js"), "utf8").match(/APP_V
 const swVer = sw.match(/VERSION = "([^"]+)"/)[1];
 if (appVer !== swVer) err(`version mismatch: app.js ${appVer}, sw.js ${swVer}`);
 
+// Answer-choice patterns: the app's own questions should not be easier to guess than the FAA's.
+function patterns(list) {
+  const abs = /\b(always|never|only|all|any|must|no one|none|every)\b/i;
+  let longest = 0, shortest = 0, absWrong = 0, absRight = 0, numN = 0, numMid = 0;
+  for (const q of list) {
+    const l = q.a.map((c) => c.length);
+    if (l[0] > l[1] && l[0] > l[2]) longest++;
+    if (l[0] < l[1] && l[0] < l[2]) shortest++;
+    if (abs.test(q.a[1]) || abs.test(q.a[2])) absWrong++;
+    if (abs.test(q.a[0])) absRight++;
+    // Three plain numeric choices (a value plus a unit), e.g. "500 feet".
+    const nums = q.a.map((c) => { const m = c.replace(/,/g, "").match(/^\D{0,3}(\d+(\.\d+)?)\s*[a-z°%' ]{0,24}(\([^)]*\))?$/i); return m ? +m[1] : null; });
+    if (nums.every((v) => v !== null) && new Set(nums).size === 3) {
+      numN++;
+      if (nums[0] === [...nums].sort((a, b) => a - b)[1]) numMid++;
+    }
+  }
+  const p = (x, n = list.length) => (n ? Math.round((100 * x) / n) : 0);
+  return { n: list.length, longest: p(longest), shortest: p(shortest), absWrong: p(absWrong), absRight: p(absRight), numN, numMid: p(numMid, numN) };
+}
+const faaP = patterns(faa), appP = patterns(QB.list.filter((q) => q.src !== "faa"));
+if (appP.longest > 55) err(`correct answer is the longest choice in ${appP.longest}% of the app's questions (FAA samples: ${faaP.longest}%); keep it at 55% or less`);
+if (appP.shortest < 15) err(`correct answer is the shortest choice in only ${appP.shortest}% of the app's questions (FAA samples: ${faaP.shortest}%); keep it at 15% or more`);
+if (appP.numMid > 45) warn(`numeric questions: the middle value is correct in ${appP.numMid}% (chance is 33%)`);
+if (appP.absRight > appP.absWrong) warn(`absolute words appear more in correct answers (${appP.absRight}%) than wrong ones (${appP.absWrong}%)`);
+
 // Report
 const byArea = META.areas.map((a) => `${a.short} ${QB.list.filter((q) => q.area === a.id).length}`).join(", ");
-const longest = QB.list.filter((q) => q.a[0].length > q.a[1].length && q.a[0].length > q.a[2].length).length;
-console.log(`${QB.list.length} questions (${byArea}); ${QB.list.filter((q) => q.fig).length} with figures; ${faa.length} FAA samples; ${Object.keys(LESSONS).length} lessons; ${FACTS.length} flashcards. Correct answer is the longest choice in ${Math.round((longest / QB.list.length) * 100)}% of questions.`);
+console.log(`${QB.list.length} questions (${byArea}); ${QB.list.filter((q) => q.fig).length} with figures; ${faa.length} FAA samples; ${Object.keys(LESSONS).length} lessons; ${FACTS.length} flashcards.`);
+const row = (name, x) => `  ${name.padEnd(13)} longest ${String(x.longest).padStart(2)}%  shortest ${String(x.shortest).padStart(2)}%  absolute word in wrong/right ${x.absWrong}%/${x.absRight}%  middle number right ${x.numMid}% of ${x.numN}`;
+console.log("Answer-choice patterns (correct answer):\n" + row("FAA samples", faaP) + "\n" + row("App-written", appP));
 warnings.forEach((w) => console.log("warning: " + w));
 errors.forEach((e) => console.log("ERROR: " + e));
 console.log(errors.length ? `${errors.length} error(s).` : "OK");
