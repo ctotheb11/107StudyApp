@@ -93,7 +93,13 @@ excerpts (FAA charts are public domain), not only the supplement figures.
 
 ## 4. Sources for question content (all public domain unless noted)
 
-- FAA UAG sample questions (Aug 2021) and the FAA-CT-8080-2H supplement figures.
+- **Official study reference: Remote Pilot – sUAS Study Guide, FAA-G-8082-22 (Aug 2016)**,
+  https://www.faa.gov/sites/faa.gov/files/uas/resources/policy_library/remote_pilot_study_guide.pdf .
+  Still the FAA's current edition, but it predates the 2021 rule changes (night operations,
+  operations over people, Remote ID / Part 89, recurrent training). For regulations, use the
+  current 14 CFR text instead of the guide.
+- FAA UAG sample questions (Aug 2021) and the FAA-CT-8080-2H supplement figures
+  (2H is still listed as current on https://www.faa.gov/training_testing/testing/supplements).
 - Remote Pilot ACS FAA-S-ACS-10B (topic list and task codes).
 - 14 CFR Parts 107, 89, 48 (eCFR); Remote Pilot sUAS Study Guide (FAA-G-8082-22);
   Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C); Aeronautical Information
