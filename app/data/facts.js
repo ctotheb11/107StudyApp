@@ -1,4 +1,4 @@
-/* Quick Facts flashcards: numbers and memory items. Format: [id, task, front, back] */
+/* Flashcards: numbers and memory items. Format: [id, task, front, back] */
 "use strict";
 window.FACTS = [
   ["k01", "UA.I.B", "Maximum groundspeed", "87 knots (100 mph)"],

@@ -27,7 +27,7 @@ window.TIPS = {
         {
           title: "The right number is in the wrong rule",
           stat: "Part 107 is full of numbers that look alike: 400 ft, 500 ft, 2,000 ft, 3 SM, 10 days, 14 days, 30 days, 24 months, 120 days.",
-          tip: "Distractors often borrow a real number from a different rule: 500 ft below clouds vs. 2,000 ft horizontally, 10 days to report an accident vs. 14 days to update registration vs. 30 days to report a new address. Drill these in Quick Facts.",
+          tip: "Distractors often borrow a real number from a different rule: 500 ft below clouds vs. 2,000 ft horizontally, 10 days to report an accident vs. 14 days to update registration vs. 30 days to report a new address. Drill these in Flashcards.",
         },
         {
           title: "Too few number questions to trust a \"middle value\" pattern",

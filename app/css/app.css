@@ -291,3 +291,31 @@ input[type=date], select {
 /* Helpful test tips */
 .tip p { margin: 6px 0 0; }
 .tip-stat { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(47, 111, 222, .08); border-left: 3px solid var(--blue); font-size: 14px; }
+
+/* Flashcard decks */
+.decks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.deckbtn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+  padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+  border-left: 5px solid var(--c, var(--blue)); box-shadow: var(--shadow); color: var(--ink); font: inherit;
+}
+.deckbtn.all { grid-column: 1 / -1; background: var(--navy); color: #fff; border-color: var(--navy); }
+.deckbtn b { font-size: 16px; }
+.deckbtn span:last-child { font-size: 13px; opacity: .7; }
+.deckbtn .ic { font-size: 22px; }
+.deckbtn .dot { width: 12px; height: 12px; }
+.flash-tag { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; opacity: .55; margin-bottom: 12px; }
+.deckbar {
+  position: sticky; bottom: calc(env(safe-area-inset-bottom) + 72px);
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 8px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+}
+.deckbar button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px;
+  border: 0; border-radius: 10px; background: transparent; color: var(--blue); font: inherit; font-size: 22px; line-height: 1;
+}
+.deckbar button span { font-size: 11px; font-weight: 600; color: var(--muted); }
+.deckbar button:disabled { opacity: .3; }
+.deckbar button.on { background: rgba(47, 111, 222, .12); }
+.deckbar button[data-act=save].on { color: #E6A700; }
+.flash-q { font-size: 13px; font-weight: 500; opacity: .65; margin-bottom: 12px; }

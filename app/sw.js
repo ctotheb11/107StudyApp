@@ -1,6 +1,6 @@
 /* 107 Ready service worker: works offline, and picks up new versions on its own.
    Bump VERSION (and APP_VERSION in js/app.js) every time you publish a change. */
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const CACHE = "part107-" + VERSION;
 const FILES = [
   "./", "./index.html", "./css/app.css", "./manifest.webmanifest",

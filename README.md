@@ -3,7 +3,7 @@
 A phone app for studying for the FAA **Part 107 Remote Pilot** knowledge test (the "UAG" test at PSI).
 It is built like our other phone apps: a plain HTML/CSS/JavaScript web app (PWA) that installs on an iPhone from Safari, works offline and updates itself. No accounts; nothing is sent anywhere.
 
-**Status:** working app, version 1.1.0. 346 questions, 17 lessons and 85 flashcards, written from the current regulations and FAA publications and checked automatically. **None of it has been proofread by a person yet.** See "Content and proofreading" below.
+**Status:** working app, version 1.2.0. 346 questions, 17 lessons and 85 flashcards, written from the current regulations and FAA publications and checked automatically. **None of it has been proofread by a person yet.** See "Content and proofreading" below.
 
 ## What's in it
 
@@ -17,9 +17,9 @@ It is built like our other phone apps: a plain HTML/CSS/JavaScript web app (PWA)
   - **Retakes get new questions:** each test uses the questions that have gone longest without appearing on a test (the bank covers several full tests before anything repeats).
   - Results: pass/fail, score by area, and every missed question with the right answer, explanation and source. One tap turns the misses into a practice set.
 - **Helpful test tips** (Study, Tests and More): the answer-choice patterns in the FAA's 46 sample questions, with how much to trust each (the longest answer is right 48% of the time vs. 33% by chance; absolute words like "always/never/only" are in wrong answers 22% vs. right 9%; wrong answers that swap MSL/AGL or true/magnetic; look-alike numbers), and test-day strategy.
-- **Study tab:** the 5 areas and 17 topics of the FAA's Airman Certification Standards, each with a short lesson, practice questions, flashcards and your recent accuracy. Also: **Mistakes to review**, **Saved** (starred) questions, the **FAA's 46 published sample questions** (original wording), **Chart Lab** (36 sectional chart and figure questions) and **Quick Facts**.
+- **Study tab:** the 5 areas and 17 topics of the FAA's Airman Certification Standards, each with a short lesson, practice questions, flashcards and your recent accuracy. Also: **Mistakes to review**, **Saved** (starred) questions, the **FAA's 46 published sample questions** (original wording), **Chart Lab** (36 sectional chart and figure questions) and **Flashcards**.
 - **Chart Lab and figures:** questions use the real figures from the FAA testing supplement (FAA-CT-8080-2H), the booklet you get at the test center. Tap a figure to open it full screen; zoom with + / − or double-tap.
-- **Quick Facts:** 85 flip cards for the numbers to memorize (400 feet, 100 mph, 3 SM / 500 / 2,000, 10 days / $500, 24 calendar months…), with their own spaced repetition.
+- **Flashcards:** 85 cards for the numbers to memorize (400 feet, 100 mph, 3 SM / 500 / 2,000, 10 days / $500, 24 calendar months…), in decks: **All**, **Saved**, and one per test area (Regulations, Airspace, Weather, Loading, Operations); each topic page also opens its own deck. In a deck, tap the card to flip it. A bar that's always on screen has **Prev / Next** (or swipe, or the arrow keys), **Save** (adds it to the Saved deck), **Got it, hide** (removes it from every deck; **Hidden cards** on the deck screen lets you put it back), and **Shuffle** (tap again to return to the original order).
 - **Progress:** estimated score by area, questions seen and mastered, a 14-day activity strip, practice-test scores, and accuracy for every topic.
 - **More:** test date, new questions per day, About the test, disclaimer and sources, backup and restore, check for updates, reset.
 - **Disclaimer on first launch:** the app stays locked until the user checks the box and taps "I Acknowledge" (asked again if the terms version changes). It says the app is not affiliated with the FAA or PSI, the questions are original study questions (except the marked FAA samples), the FAA publishes no answer key so those answers are the app's, and the content hasn't been proofread by a person.
@@ -72,7 +72,7 @@ node scripts/test-engine.js               # tests spaced repetition, test buildi
 | `app/data/meta.js` | Test format, the 5 areas with weights, the 17 topics, figure titles |
 | `app/data/q-*.js` | Questions by area. Format: `Q(id, ACS code, question, [correct, wrong, wrong], explanation, source, {fig, src})`. The correct answer is always written first; the app shuffles the order on screen |
 | `app/data/q-faa-samples.js` | FAA sample questions not covered elsewhere (others carry `src: "faa"` in their area file) |
-| `app/data/lessons.js`, `app/data/facts.js` | Topic lessons and Quick Facts flashcards |
+| `app/data/lessons.js`, `app/data/facts.js` | Topic lessons and flashcards |
 | `app/data/tips.js` | Helpful test tips |
 | `app/fig/` | Figures from FAA-CT-8080-2H (public domain), cropped |
 | `app/sw.js` | Offline support and automatic updates (network first; figures from the saved copy) |
