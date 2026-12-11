@@ -3,7 +3,7 @@
    When you change any app file, bump APP_VERSION here AND VERSION in sw.js so phones pick up the update. */
 "use strict";
 
-const APP_VERSION = "1.2.0";
+const APP_VERSION = "1.3.0";
 const TERMS_VERSION = 1;
 const STORE_KEY = "part107.v1";
 
@@ -429,7 +429,7 @@ SCREENS.study = (el) => {
       <button data-act="saved"><span style="font-size:20px">★</span><div class="grow"><div class="li-title">Saved questions</div><div class="li-sub">Questions you starred</div></div>${savedCount ? `<span class="pill">${savedCount}</span>` : ""}<span class="chev">›</span></button>
       <button data-act="faa"><span style="font-size:20px">🏛</span><div class="grow"><div class="li-title">FAA sample questions</div><div class="li-sub">The FAA's ${faaCount} published samples</div></div><span class="chev">›</span></button>
       <button data-act="charts"><span style="font-size:20px">🗺</span><div class="grow"><div class="li-title">Chart Lab</div><div class="li-sub">${chartCount} sectional chart and figure questions</div></div><span class="chev">›</span></button>
-      <button data-act="facts"><span style="font-size:20px">🃏</span><div class="grow"><div class="li-title">Flashcards</div><div class="li-sub">${window.FACTS.length} flashcards</div></div><span class="chev">›</span></button>
+      <button data-act="facts"><span style="font-size:20px">🃏</span><div class="grow"><div class="li-title">Flashcards</div><div class="li-sub">${window.FACTS.length + BANK.length} cards: key facts and every question</div></div><span class="chev">›</span></button>
     </div>
     ${M.areas.map((a) => `
       <div class="area-h"><span class="dot" style="background:${a.color}"></span><h2>${esc(a.short)}</h2><span class="muted small">${Math.round(a.weight * 100)}% of the test · about ${a.count} questions</span></div>
@@ -461,13 +461,14 @@ SCREENS.task = (el, { task }) => {
   const L = window.LESSONS[task];
   const qs = BANK.filter((q) => q.task === task);
   const facts = window.FACTS.filter((f) => f[1] === task);
+  const nCards = facts.length + qs.length;
   const ac = E.taskAccuracy(S, BANK)[task];
   el.innerHTML = `
     ${topbar()}
     <div class="qhead"><span class="dot" style="background:${AREA[areaOf(task)].color}"></span>${esc(AREA[areaOf(task)].name)} · ${task}</div>
     <h1>${esc(t.name)}</h1>
     ${ac ? `<p class="muted small">Recent accuracy ${pct(ac.ok / ac.n)} over ${ac.n} answers</p>` : ""}
-    <div class="btn-row"><button class="btn" data-act="practice">Practice ${Math.min(10, qs.length)} questions</button>${facts.length ? `<button class="btn secondary" data-act="facts">Flashcards (${facts.length})</button>` : ""}</div>
+    <div class="btn-row"><button class="btn" data-act="practice">Practice ${Math.min(10, qs.length)} questions</button><button class="btn secondary" data-act="facts">Flashcards (${nCards})</button></div>
     ${L ? `<div class="card lesson">${L.sections.map((s) => `<h3>${esc(s.h)}</h3><ul>${s.p.map((p) => `<li>${p}</li>`).join("")}</ul>`).join("")}
       <div class="refs">📖 ${esc(L.refs)}</div></div>
       <button class="btn ${S.read[task] ? "ghost" : "secondary"}" data-act="read">${S.read[task] ? "✓ Lesson read " + niceDate(S.read[task]) : "Mark lesson as read"}</button>` : ""}
@@ -487,40 +488,59 @@ SCREENS.task = (el, { task }) => {
 };
 
 /* ================================================================ FLASHCARDS */
-// Decks: All, Saved, one per test area, plus the hidden pile (to bring cards back).
-// Saved and hidden cards are stored per card: S.fsaved[id], S.fhidden[id].
+// Two kinds of cards: key facts (data/facts.js) and one card per practice question, built from the
+// question bank so new questions get a card automatically. Card ids: facts keep their own ("k01"),
+// question cards are "q:" + the question id. Saved and hidden cards: S.fsaved[id], S.fhidden[id].
+let CARDS = null;
+function allCards() {
+  if (!CARDS) {
+    CARDS = [
+      ...window.FACTS.map(([id, task, front, back]) => ({ id, task, front, back, kind: "fact" })),
+      ...BANK.map((q) => ({ id: "q:" + q.id, task: q.task, front: q.q, back: q.a[0], why: q.why, ref: q.ref, fig: q.fig, faa: q.src === "faa", kind: "q" })),
+    ];
+    CARDS.byId = Object.fromEntries(CARDS.map((c) => [c.id, c]));
+  }
+  return CARDS;
+}
+// Deck keys: "facts" or "qs" for all of one kind, "facts:UA.I" / "qs:UA.I" for one area of it,
+// "task:UA.I.B" for everything in a topic, "saved", and "hidden".
 function deckCards(deck) {
-  const all = window.FACTS;
-  if (deck === "hidden") return all.filter((f) => S.fhidden[f[0]]);
-  const visible = all.filter((f) => !S.fhidden[f[0]]);
-  if (deck === "all") return visible;
-  if (deck === "saved") return visible.filter((f) => S.fsaved[f[0]]);
-  if (deck.startsWith("task:")) return visible.filter((f) => f[1] === deck.slice(5));
-  return visible.filter((f) => areaOf(f[1]) === deck);
+  const all = allCards();
+  if (deck === "hidden") return all.filter((c) => S.fhidden[c.id]);
+  const visible = all.filter((c) => !S.fhidden[c.id]);
+  if (deck === "saved") return visible.filter((c) => S.fsaved[c.id]);
+  if (deck.startsWith("task:")) return visible.filter((c) => c.task === deck.slice(5));
+  const [kind, area] = deck.split(":");
+  return visible.filter((c) => c.kind === (kind === "facts" ? "fact" : "q") && (!area || areaOf(c.task) === area));
 }
 function deckName(deck) {
-  if (deck === "all") return "All flashcards";
   if (deck === "saved") return "Saved";
   if (deck === "hidden") return "Hidden cards";
   if (deck.startsWith("task:")) return taskName(deck.slice(5));
-  return AREA[deck].name;
+  const [kind, area] = deck.split(":");
+  const k = kind === "facts" ? "Key facts" : "Question cards";
+  return area ? `${k} · ${AREA[area].short}` : `${k} · All`;
 }
 function openDeck(deck) {
-  go("deck", { deck, ids: deckCards(deck).map((f) => f[0]), i: 0, shuffled: false, flip: false });
+  go("deck", { deck, ids: deckCards(deck).map((c) => c.id), i: 0, shuffled: false, flip: false });
 }
 
 SCREENS.decks = (el) => {
   const n = (d) => deckCards(d).length;
   const cards = (k) => `${k} card${k === 1 ? "" : "s"}`;
+  const group = (kind, title, blurb, icon) => `
+    <h2>${title}</h2><p class="muted small">${blurb}</p>
+    <div class="decks">
+      <button class="deckbtn all" data-deck="${kind}"><span class="ic">${icon}</span><b>All</b><span>${cards(n(kind))}</span></button>
+      ${M.areas.map((a) => `<button class="deckbtn" data-deck="${kind}:${a.id}" style="--c:${a.color}"><span class="dot" style="background:${a.color}"></span><b>${esc(a.short)}</b><span>${cards(n(kind + ":" + a.id))}</span></button>`).join("")}
+    </div>`;
   const hidden = n("hidden");
   el.innerHTML = `${topbar()}
     <h1>Flashcards</h1>
     <p class="muted">Pick a deck. Tap a card to flip it. Save cards to review later, or hide the ones you already know.</p>
-    <div class="decks">
-      <button class="deckbtn all" data-deck="all"><span class="ic">🃏</span><b>All</b><span>${cards(n("all"))}</span></button>
-      <button class="deckbtn" data-deck="saved"><span class="ic">★</span><b>Saved</b><span>${cards(n("saved"))}</span></button>
-      ${M.areas.map((a) => `<button class="deckbtn" data-deck="${a.id}" style="--c:${a.color}"><span class="dot" style="background:${a.color}"></span><b>${esc(a.short)}</b><span>${cards(n(a.id))}</span></button>`).join("")}
-    </div>
+    <div class="decks"><button class="deckbtn" data-deck="saved" style="grid-column:1/-1"><span class="ic">★</span><b>Saved</b><span>${cards(n("saved"))} from both kinds of deck</span></button></div>
+    ${group("facts", "Key facts", "Short cards for the numbers and rules to memorize.", "🃏")}
+    ${group("qs", "Question cards", "One card for every practice question: the question on the front, the answer and why on the back.", "❓")}
     ${hidden ? `<button class="btn ghost" data-deck="hidden">Hidden cards (${hidden}): view or put back</button>` : ""}`;
   el.onclick = (e) => {
     const b = e.target.closest("[data-deck],[data-act]");
@@ -534,28 +554,37 @@ SCREENS.decks = (el) => {
 };
 
 SCREENS.deck = (el, st) => {
-  const byId = Object.fromEntries(window.FACTS.map((f) => [f[0], f]));
+  const byId = allCards().byId;
   const isHiddenDeck = st.deck === "hidden";
   // Drop cards that no longer belong (hidden here, or put back from the hidden deck).
   st.ids = st.ids.filter((id) => byId[id] && (isHiddenDeck ? S.fhidden[id] : !S.fhidden[id]) && (st.deck !== "saved" || S.fsaved[id]));
   if (st.i >= st.ids.length) st.i = Math.max(0, st.ids.length - 1);
   const total = st.ids.length;
-  const f = total ? byId[st.ids[st.i]] : null;
+  const c = total ? byId[st.ids[st.i]] : null;
+  const long = c && (c.front.length > 110 || (c.back + (c.why || "")).length > 170);
   el.innerHTML = `${topbar()}
     <div class="qhead"><b>${esc(deckName(st.deck))}</b><div class="grow"></div>${total ? `${st.i + 1} / ${total}` : ""}</div>
     <div class="progress"><i style="width:${total ? ((st.i + 1) / total) * 100 : 0}%"></i></div>
-    ${f ? `
-      <div class="flash ${st.flip ? "flip" : ""}" id="flash"><div class="flash-inner">
-        <div class="flash-face front"><div class="flash-tag">${esc(taskName(f[1]))}</div>${esc(f[2])}<div class="hint">Tap to flip</div></div>
-        <div class="flash-face back"><div class="flash-q">${esc(f[2])}</div>${esc(f[3])}</div></div></div>`
+    ${c ? `
+      <div class="flash ${c.kind === "q" ? "qcard" : ""} ${long ? "long" : ""} ${st.flip ? "flip" : ""}" id="flash"><div class="flash-inner">
+        <div class="flash-face front">
+          <div class="flash-tag">${esc(taskName(c.task))}${c.faa ? " · FAA sample" : ""}</div>
+          <div>${esc(c.front)}</div>
+          ${c.fig ? `<button class="figchip" data-fig="${c.fig}">🗺 View ${esc(M.figures[c.fig].title.split(".")[0])}</button>` : ""}
+          <div class="hint">Tap to flip</div></div>
+        <div class="flash-face back">
+          <div class="flash-q">${esc(c.front)}</div>
+          <div class="flash-a">${esc(c.back)}</div>
+          ${c.why ? `<div class="flash-why">${esc(c.why)}</div><div class="flash-ref">📖 ${esc(c.ref)}</div>` : ""}
+        </div></div></div>`
       : `<div class="card center" style="margin:20px 0"><p><b>${isHiddenDeck ? "No hidden cards." : "This deck is empty."}</b></p>
           <p class="muted small">${isHiddenDeck ? "" : st.deck === "saved" ? "Saved cards appear here." : "You've hidden every card in this deck. Put some back from Hidden cards."}</p></div>`}
     <div class="deckbar">
-      <button data-act="prev" ${!f || st.i === 0 ? "disabled" : ""} aria-label="Previous card">‹<span>Prev</span></button>
-      <button data-act="save" class="${f && S.fsaved[f[0]] ? "on" : ""}" ${f ? "" : "disabled"} aria-label="Save card">${f && S.fsaved[f[0]] ? "★" : "☆"}<span>${f && S.fsaved[f[0]] ? "Saved" : "Save"}</span></button>
-      <button data-act="hide" ${f ? "" : "disabled"} aria-label="${isHiddenDeck ? "Put card back" : "Hide card"}">${isHiddenDeck ? "↩" : "✓"}<span>${isHiddenDeck ? "Put back" : "Got it, hide"}</span></button>
+      <button data-act="prev" ${!c || st.i === 0 ? "disabled" : ""} aria-label="Previous card">‹<span>Prev</span></button>
+      <button data-act="save" class="${c && S.fsaved[c.id] ? "on" : ""}" ${c ? "" : "disabled"} aria-label="Save card">${c && S.fsaved[c.id] ? "★" : "☆"}<span>${c && S.fsaved[c.id] ? "Saved" : "Save"}</span></button>
+      <button data-act="hide" ${c ? "" : "disabled"} aria-label="${isHiddenDeck ? "Put card back" : "Hide card"}">${isHiddenDeck ? "↩" : "✓"}<span>${isHiddenDeck ? "Put back" : "Got it, hide"}</span></button>
       <button data-act="shuffle" class="${st.shuffled ? "on" : ""}" ${total > 1 ? "" : "disabled"} aria-label="Shuffle">⤮<span>${st.shuffled ? "Shuffled" : "Shuffle"}</span></button>
-      <button data-act="next" ${!f || st.i >= total - 1 ? "disabled" : ""} aria-label="Next card">›<span>Next</span></button>
+      <button data-act="next" ${!c || st.i >= total - 1 ? "disabled" : ""} aria-label="Next card">›<span>Next</span></button>
     </div>`;
   const move = (d) => {
     const ni = st.i + d;
@@ -564,7 +593,11 @@ SCREENS.deck = (el, st) => {
   };
   const card = $("#flash");
   if (card) {
-    card.onclick = () => { st.flip = !st.flip; card.classList.toggle("flip", st.flip); };
+    card.onclick = (e) => {
+      const fb = e.target.closest("[data-fig]");
+      if (fb) return showFigure(fb.dataset.fig);
+      st.flip = !st.flip; card.classList.toggle("flip", st.flip);
+    };
     // Swipe left/right to move through the deck.
     let x0 = null, y0 = null;
     card.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
@@ -583,18 +616,18 @@ SCREENS.deck = (el, st) => {
     if (act === "prev") move(-1);
     if (act === "next") move(1);
     if (act === "save") {
-      if (S.fsaved[f[0]]) delete S.fsaved[f[0]]; else S.fsaved[f[0]] = true;
-      save(); toast(S.fsaved[f[0]] ? "Saved for later" : "Removed from Saved"); render();
+      if (S.fsaved[c.id]) delete S.fsaved[c.id]; else S.fsaved[c.id] = true;
+      save(); toast(S.fsaved[c.id] ? "Saved for later" : "Removed from Saved"); render();
     }
     if (act === "hide") {
-      if (isHiddenDeck) { delete S.fhidden[f[0]]; toast("Put back in its deck"); }
-      else { S.fhidden[f[0]] = true; toast("Hidden. Find it under Hidden cards."); }
+      if (isHiddenDeck) { delete S.fhidden[c.id]; toast("Put back in its deck"); }
+      else { S.fhidden[c.id] = true; toast("Hidden. Find it under Hidden cards."); }
       save(); st.flip = false; render();
     }
     if (act === "shuffle") {
       if (st.shuffled) {
         // Back to the original order.
-        const order = deckCards(st.deck).map((x) => x[0]);
+        const order = deckCards(st.deck).map((x) => x.id);
         st.ids = order.filter((id) => st.ids.includes(id));
         st.shuffled = false;
       } else {

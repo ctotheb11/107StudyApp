@@ -319,3 +319,16 @@ input[type=date], select {
 .deckbar button.on { background: rgba(47, 111, 222, .12); }
 .deckbar button[data-act=save].on { color: #E6A700; }
 .flash-q { font-size: 13px; font-weight: 500; opacity: .65; margin-bottom: 12px; }
+
+/* Question cards are longer than key-fact cards */
+.flash.qcard { height: 340px; }
+.flash.qcard.long { height: 430px; }
+.flash-face { overflow-y: auto; justify-content: safe center; }
+.flash.qcard .flash-face { font-size: 18px; font-weight: 600; padding: 20px 18px; }
+.flash-a { font-size: 19px; font-weight: 700; }
+.flash-why { font-size: 14px; font-weight: 400; opacity: .85; margin-top: 12px; line-height: 1.45; }
+.flash-ref { font-size: 12px; font-weight: 500; opacity: .65; margin-top: 8px; }
+.figchip {
+  margin-top: 14px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--blue);
+  background: transparent; color: var(--blue); font: inherit; font-size: 14px; font-weight: 600;
+}
